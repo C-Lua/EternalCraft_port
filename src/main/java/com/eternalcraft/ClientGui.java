@@ -202,7 +202,7 @@ public final class ClientGui {
         boolean low = fraction <= 0.35F;
         int filled = (int) Math.ceil(width * fraction);
         // original_gui.png: dark track at (0, 8), blue bar at (0, 0), red bar at (158, 16); bars are 8 px tall, middle 6 used
-        graphics.blit(GuiPipeline.TEXTURED, BEAM_GUI, x, y, 0, 8, width, 6, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, BEAM_GUI, x - 1, y - 1, 0, 8, width + 2, 8, 256, 256); // 1 px outline
         graphics.blit(GuiPipeline.TEXTURED, BEAM_GUI, x, y, low ? 158 : 0, low ? 17 : 1, filled, 6, 256, 256);
         if (Net.combo > 0) {
             graphics.text(Minecraft.getInstance().font, "Combo x" + Net.combo, x, y - 11,
