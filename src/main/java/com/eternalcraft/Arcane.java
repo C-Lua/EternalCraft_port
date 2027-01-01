@@ -301,7 +301,7 @@ final class Arcane {
     }
 
     /**
-     * In a cave after 1 day without sleeping, the Nightmare Ghost comes looking for the player:
+     * In a cave after 2 days without sleeping, the Nightmare Ghost comes looking for the player:
      * every 10 s, 6% chance plus 1% per mod level (56% at level 50).
      */
     private static void hauntedCave(ServerLevel level, ServerPlayer player, int ecLevel) {
@@ -310,7 +310,7 @@ final class Arcane {
         var at = player.blockPosition();
         if (at.getY() >= level.getSeaLevel() || level.canSeeSky(at)) return;
         int awake = player.getStats().getValue(net.minecraft.stats.Stats.CUSTOM.get(net.minecraft.stats.Stats.TIME_SINCE_REST));
-        if (awake < 24000) return;
+        if (awake < 48000) return;
         var random = player.getRandom();
         if (random.nextInt(1000) >= 60 + 10 * Math.min(ecLevel, 50)) return;
         if (level.getEntitiesOfClass(EternalMob.class, player.getBoundingBox().inflate(48.0),

@@ -17,7 +17,7 @@ v91
 - Infernos: no more 30 damage cap per hit or damage reduction from the player's level; at most 6 Fel Guards alive; health stops at 666 until the last stand.
 - Hundir: goes after the player and hits in melee between abilities; the enraged ice vanishes without water.
 - Nightmare Ghost: no natural spawns on the surface. After the first Colossus kill: message in chat, extra ghosts
-  in caves and the rare new moon event.
+  in caves (2 days without sleeping) and the rare new moon event.
 
 v90
 - Titan's map is named "???" until the player has killed the Colossus.
