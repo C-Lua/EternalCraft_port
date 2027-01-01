@@ -261,7 +261,10 @@ final class Progression {
     }
 
     static void onTick(TickEvent.PlayerTickEvent.Post event) {
-        if (event.player() instanceof ServerPlayer player) Extras.beamStamina(player);
+        if (event.player() instanceof ServerPlayer player) {
+            Extras.beamStamina(player);
+            Extras.livingPlate(player);
+        }
         if (!(event.player() instanceof ServerPlayer p) || p.tickCount % 10 != 0) return;
         Extras.tick(p);
         apply(p);

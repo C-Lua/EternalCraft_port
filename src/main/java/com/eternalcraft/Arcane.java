@@ -250,7 +250,7 @@ final class Arcane {
         if (rune(player, "assassin") && player.isShiftKeyDown()) effect(player, MobEffects.INVISIBILITY, 0);
         if (rune(player, "spirit_diamond")) effect(player, MobEffects.SPEED, 0);
         if (rune(player, "regeneration")) effect(player, MobEffects.REGENERATION, 0);
-        if (low && (rune(player, "living") || Extras.idOf(player.getItemBySlot(EquipmentSlot.CHEST)).equals("living_plate"))) {
+        if (low && rune(player, "living")) {
             effect(player, MobEffects.REGENERATION, 1);
         }
         if (rune(player, "water") && player.isInWater()) player.heal(0.5F);

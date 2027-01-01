@@ -579,6 +579,21 @@ final class Extras {
         }
     }
 
+    /**
+     * Every tick: the Living Chestplate gives Regeneration I to IV at 75%, 50%, 20% and 5% health or less.
+     * The effect lasts one healing interval and is only renewed when it ends: renewing it earlier resets the
+     * countdown, and the weaker levels would never heal.
+     */
+    static void livingPlate(ServerPlayer player) {
+        if (!idOf(player.getItemBySlot(EquipmentSlot.CHEST)).equals("living_plate")) return;
+        float health = player.getHealth() / player.getMaxHealth();
+        int amplifier = health <= 0.05F ? 3 : health <= 0.20F ? 2 : health <= 0.50F ? 1 : health <= 0.75F ? 0 : -1;
+        if (amplifier < 0) return;
+        var current = player.getEffect(MobEffects.REGENERATION);
+        if (current != null && current.getAmplifier() >= amplifier) return;
+        player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 50 >> amplifier, amplifier, true, false));
+    }
+
     /** Called every 10 ticks for each player on the server. */
     static void tick(ServerPlayer player) {
         if (player.tickCount % 1200 == 200) surfaceSpawn(player, MobKind.JUGGERNAUT);
@@ -606,7 +621,7 @@ final class Extras {
             effect(player, MobEffects.RESISTANCE, 2);
         }
         String chest = idOf(player.getItemBySlot(EquipmentSlot.CHEST));
-        if (chest.equals("living_plate") || chest.equals("regeneration_plate")) effect(player, MobEffects.REGENERATION, 0);
+        if (chest.equals("regeneration_plate")) effect(player, MobEffects.REGENERATION, 0);
         boolean steady = wears(player, "force")
             || (chest.equals("juggernaut_chestplate") && player.getHealth() < player.getMaxHealth() / 2);
         modifier(player, Attributes.KNOCKBACK_RESISTANCE, "steady", steady ? 1.0 : 0.0);
