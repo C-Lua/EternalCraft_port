@@ -189,22 +189,25 @@ public final class ClientGui {
         }
     }
 
-    /** Just left of the hotbar: blue bar that turns red when it is about to run out, with the combo count above. */
+    /** Frenetic combo, just left of the hotbar: the original bar, red when about to run out, combo count above. */
     private static void stamina(GuiGraphicsExtractor graphics) {
         int left = Net.staminaLeft, max = Net.staminaMax;
-        if (left <= 0 || max <= 0) return;
-        float fraction = Math.min(1.0F, (float) left / max);
         var player = Minecraft.getInstance().player;
-        int width = 70;
+        if (left <= 0 || max <= 0 || player == null) return;
+        float fraction = Math.min(1.0F, (float) left / max);
         // hotbar starts 91 px left of the center; leave room for the offhand slot when it is used
-        int gap = player != null && !player.getOffhandItem().isEmpty() ? 30 : 1;
-        int x = Math.max(2, graphics.guiWidth() / 2 - 91 - gap - width), y = graphics.guiHeight() - 11;
+        int gap = player.getOffhandItem().isEmpty() ? 1 : 30;
+        int x = graphics.guiWidth() / 2 - 91 - gap - 98, y = graphics.guiHeight() - 11;
+        // on narrow screens it moves above the hearts
+        if (x < 2) {
+            x = 2;
+            y = graphics.guiHeight() - 62;
+        }
         boolean low = fraction <= 0.35F;
-        int filled = (int) Math.ceil((width - 2) * fraction);
-        graphics.fill(x, y, x + width, y + 6, 0xFF000000);
-        graphics.fill(x + 1, y + 1, x + width - 1, y + 5, 0xFF202028);
-        graphics.fill(x + 1, y + 1, x + 1 + filled, y + 5, low ? 0xFFC01818 : 0xFF2070E0);
-        graphics.fill(x + 1, y + 1, x + 1 + filled, y + 2, low ? 0xFFFF5A4A : 0xFF60B0FF);
+        int filled = (int) Math.ceil(98 * fraction);
+        // red: empty at v 67 and full at v 72; blue: v 77 and v 82
+        graphics.blit(GuiPipeline.TEXTURED, BEAM_GUI, x, y, 0, low ? 67 : 77, 98, 5, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, BEAM_GUI, x, y, 0, low ? 72 : 82, filled, 5, 256, 256);
         if (Net.combo > 0) {
             graphics.text(Minecraft.getInstance().font, "Combo x" + Net.combo, x, y - 11,
                 low ? 0xFFFF5555 : 0xFFFFFFFF, true);
