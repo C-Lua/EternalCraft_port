@@ -41,6 +41,10 @@ final class Hundir {
     private static final float BLAST = 24, BLAST_RAGE = 30;
     private static final float CHASE = 16, CHASE_RAGE = 20;
     private static final float WATER = 4;
+    private static final float MELEE = 10, MELEE_RAGE = 13;
+    /** Melee hits between abilities: reach in blocks and ticks between hits. */
+    private static final double MELEE_REACH = 3.2;
+    private static final int MELEE_DELAY = 20;
     /** Reach of each hail explosion, in blocks. */
     private static final double HAIL_RADIUS = 3.0;
 
@@ -199,6 +203,7 @@ final class Hundir {
         var data = boss.getPersistentData();
         face(boss, target);
         stalk(boss, home, target, rage);
+        melee(boss, level, target, rage);
 
         int next = data.getIntOr("ec_next", 0);
         // dropping to 10% during a longer pause shortens it right away
@@ -210,21 +215,27 @@ final class Hundir {
         begin(boss, pick(boss, level, target));
     }
 
-    /** Never stands still between abilities: closes in, backs off or circles the player. */
+    /** Between abilities he goes after the player to fight up close. */
     private static void stalk(EternalMob boss, Vec3 home, ServerPlayer target, boolean rage) {
-        Vec3 away = boss.position().subtract(target.position()).multiply(1, 0, 1);
-        double distance = away.length(), speed = rage ? 0.22 : 0.16;
-        Vec3 to;
-        if (distance > 10) {
-            to = target.position();
-        } else if (distance < 6) {
-            to = boss.position().add(away.normalize().scale(3));
-        } else {
-            int side = (boss.tickCount / 80) % 2 == 0 ? 1 : -1;
-            to = boss.position().add(away.normalize().yRot((float) (Math.PI / 2) * side).scale(3));
+        double distance = boss.position().subtract(target.position()).multiply(1, 0, 1).length();
+        Vec3 to = target.position();
+        if (to.subtract(home).multiply(1, 0, 1).length() > ARENA - 3) {
+            to = home.add(to.subtract(home).multiply(1, 0, 1).normalize().scale(ARENA - 3));
         }
-        if (to.subtract(home).multiply(1, 0, 1).length() > ARENA - 3) to = home;
-        glide(boss, to, speed);
+        glide(boss, to, distance < 2.4 ? 0 : rage ? 0.3 : 0.23);
+    }
+
+    private static void melee(EternalMob boss, ServerLevel level, ServerPlayer target, boolean rage) {
+        var data = boss.getPersistentData();
+        if (boss.tickCount < data.getIntOr("ec_melee", 0)) return;
+        double distance = boss.position().subtract(target.position()).multiply(1, 0, 1).length();
+        if (distance > MELEE_REACH || Math.abs(target.getY() - boss.getY()) >= 4) return;
+        data.putInt("ec_melee", boss.tickCount + MELEE_DELAY);
+        if (hurt(level, boss, target, rage ? MELEE_RAGE : MELEE)) {
+            knock(target, boss.position(), 0.5, 0.25);
+            send(level, BLUE, target.position().add(0, 1, 0), 12, 0.4, 0);
+            boss.playSound(SoundEvents.PLAYER_HURT_FREEZE, 1.5F, 0.8F);
+        }
     }
 
     /** Like the original: every spell is used once before any of them comes back, and it opens with the vortex. */
@@ -1139,10 +1150,10 @@ final class Hundir {
                 BlockPos pos = center.offset(dx, 0, dz);
                 if (c == '.' || Math.max(Math.abs(dx), Math.abs(dz)) < from || !level.getBlockState(pos).is(Blocks.PACKED_ICE)) continue;
                 if (from > 0 && boss.getRandom().nextInt(7) == 0) {
-                    send(level, ParticleTypes.FALLING_WATER, Vec3.atCenterOf(pos).add(0, 0.7, 0), 2, 0.3, 0);
                     send(level, ParticleTypes.SNOWFLAKE, Vec3.atCenterOf(pos).add(0, 0.6, 0), 2, 0.3, 0.02);
                 }
                 Block block = ForgeRegistries.BLOCKS.getValue(Identifier.parse(ids[c - 'A']));
+                if (block == Blocks.WATER) block = Blocks.AIR; // the ice just vanishes
                 level.setBlock(pos, block.defaultBlockState(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
             }
         }

@@ -628,6 +628,15 @@ public class EternalMob extends Monster {
         return !kind.isBoss() && super.removeWhenFarAway(distance);
     }
 
+    /** Infernos cannot be taken below the health of his last stand before he has made it. */
+    @Override
+    public void setHealth(float health) {
+        if (kind == MobKind.INFERNOS && !level().isClientSide() && !getPersistentData().getBooleanOr("ec_final", false)) {
+            health = Math.max(health, Infernos.lastStand(this));
+        }
+        super.setHealth(health);
+    }
+
     @Override
     public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
         boolean forced = source.is(DamageTypeTags.BYPASSES_INVULNERABILITY);
@@ -639,10 +648,11 @@ public class EternalMob extends Monster {
                 && (!awake() || anim == Anim.WAKING || anim == Anim.ENRAGE || ghost())) return false;
         if (!forced && anim == Anim.RISE) return false;
         if (!forced && kind == MobKind.INFERNOS) {
-            // untouchable while he calls the meteors; his own blasts never count; no hit takes more than 30
+            // untouchable while he calls the meteors; his own blasts never count
             if (anim == Anim.INF_RAGE || anim == Anim.INF_DOOM || source.getEntity() == this) return false;
-            amount = Math.min(amount, 30.0F);
         }
+        // /kill still works on Infernos
+        if (forced && kind == MobKind.INFERNOS) getPersistentData().putBoolean("ec_final", true);
         if (kind.isBoss() && source.is(DamageTypeTags.IS_FALL)) return false;
         // the Titan takes 35% less damage while he calls the meteors
         if (!forced && kind == MobKind.TITAN && anim == Anim.ARMS_OPEN && extra() == 1) amount *= 0.65F;

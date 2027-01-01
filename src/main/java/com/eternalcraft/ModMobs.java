@@ -75,13 +75,20 @@ final class ModMobs {
         TYPES.forEach((kind, type) -> event.register(type.get(), SpawnPlacementTypes.ON_GROUND,
             Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
             (EntityType<EternalMob> t, ServerLevelAccessor world, EntitySpawnReason reason, BlockPos pos, RandomSource random) ->
-                !naturalInNightmare(world, reason) && (isDayHunter(kind)
+                !naturalInNightmare(world, reason) && !ghostOutsideCave(kind, world, reason, pos) && (isDayHunter(kind)
                     ? Monster.checkAnyLightMonsterSpawnRules(t, world, reason, pos, random) && dayLimit(t, world, reason, pos, random)
                     : Monster.checkMonsterSpawnRules(t, world, reason, pos, random)
                         || kind == MobKind.DECAYING_GIANT && giantByDay(t, world, reason, pos, random))
                 && onSurface(kind, world, reason, pos)
                 && nightThinning(kind, world, reason, random),
             SpawnPlacementRegisterEvent.Operation.REPLACE));
+    }
+
+    /** The Nightmare Ghost only appears by itself in caves; on the surface it comes on new moon nights (Arcane). */
+    private static boolean ghostOutsideCave(MobKind kind, ServerLevelAccessor world, EntitySpawnReason reason, BlockPos pos) {
+        return kind == MobKind.NIGHTMARE_GHOST
+            && (reason == EntitySpawnReason.NATURAL || reason == EntitySpawnReason.CHUNK_GENERATION)
+            && (pos.getY() >= world.getSeaLevel() || world.canSeeSky(pos));
     }
 
     /** Nothing appears by itself in the Nightmare dimension (chunks made before v89 kept the old biome). */

@@ -37,6 +37,8 @@ final class Infernos {
     private static final int CONFLAGRATE = 1, BURN = 2, FIRESTORM = 3, SOULMARK = 4, LEAP = 5, FIREBALL = 6,
         ENGAGE = 7, DOOM = 8;
     private static final double LEASH = 30.0;
+    /** Most Fel Guards alive at the same time. */
+    private static final int MAX_GUARDS = 6;
     /** Height of the middle of the original model (half of 5.4). */
     private static final double MIDDLE = 2.7;
 
@@ -128,7 +130,7 @@ final class Infernos {
         double distance = boss.distanceTo(target);
         if (distance < 25 && s.spell == 0 && s.cooldown == 0 && boss.getRandom().nextInt(14) == 0) pick(boss, s);
         if (s.spell == 0 && !data.getBooleanOr("ec_engaged", false)) s.spell = ENGAGE;
-        float threshold = boss.getMaxHealth() * 666.0F / 1666.0F;
+        float threshold = lastStand(boss);
         if (s.spell == 0 && boss.getHealth() <= threshold && !data.getBooleanOr("ec_final", false)) {
             s.spell = DOOM;
             boss.setHealth(threshold);
@@ -159,6 +161,11 @@ final class Infernos {
         if (s.conflagrateCooldown > 0) s.conflagrateCooldown--;
         // the orange aura stays on after the last stand
         boss.setExtra(s.spell == ENGAGE || s.spell == DOOM || data.getBooleanOr("ec_final", false) ? 1 : 0);
+    }
+
+    /** Health (666 of 1666) where the last stand starts. */
+    static float lastStand(EternalMob boss) {
+        return boss.getMaxHealth() * 666.0F / 1666.0F;
     }
 
     /** Random spell from 1 to 6, without repeating until all were used. */
@@ -418,11 +425,16 @@ final class Infernos {
         }
         if (!b.spawns) return;
         BlockPos spot = level.getBlockState(center).isSolidRender() ? center.above() : center;
-        var guard = ModMobs.TYPES.get(MobKind.FEL_GUARD).get().spawn(level, spot, EntitySpawnReason.MOB_SUMMONED);
-        if (guard != null) {
-            tag(guard);
-            guard.getAttribute(Attributes.MAX_HEALTH).setBaseValue(60.0);
-            guard.setHealth(60.0F);
+        int guards = level.getEntitiesOfClass(EternalMob.class, boss.getBoundingBox().inflate(150.0),
+            m -> m.kind == MobKind.FEL_GUARD && m.isAlive()
+                && m.getPersistentData().getBooleanOr("ec_infernal", false)).size();
+        if (guards < MAX_GUARDS) {
+            var guard = ModMobs.TYPES.get(MobKind.FEL_GUARD).get().spawn(level, spot, EntitySpawnReason.MOB_SUMMONED);
+            if (guard != null) {
+                tag(guard);
+                guard.getAttribute(Attributes.MAX_HEALTH).setBaseValue(60.0);
+                guard.setHealth(60.0F);
+            }
         }
         storm(s, at);
     }

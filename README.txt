@@ -13,6 +13,11 @@ In game
 - Runes only work inside the 3 rune slots.
 - Commands: /ec  /ec shop  /ec runes  /ec resetmasteries  /ec add damage|health|mining
 
+v91
+- Infernos: no more 30 damage cap per hit; at most 6 Fel Guards alive; health stops at 666 until the last stand.
+- Hundir: goes after the player and hits in melee between abilities; the enraged ice vanishes without water.
+- Nightmare Ghost: no natural spawns on the surface (only caves, plus the rare new moon event).
+
 v90
 - Titan's map is named "???" until the player has killed the Colossus.
 - Nightmare Ghost: more frequent in caves, rare on the surface on new moon nights, chat warning.
