@@ -465,5 +465,10 @@
     "sounds": [
       "eternalcraft:nightmare_boss/nightmaremissile"
     ]
+  },
+  "death.end_of_life": {
+    "sounds": [
+      "eternalcraft:abyssalsceptermorph"
+    ]
   }
 }

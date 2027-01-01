@@ -198,30 +198,46 @@ final class Extras {
                 quake(level, player, seismic ? 9.0 : 6.0, seismic ? 1.3 : 1.0);
             }
             case "eternium_sword" -> {
-                var spot = net.minecraft.core.BlockPos.containing(player.pick(32.0, 0.0F, false).getLocation());
+                // the original: a bolt on the targeted block face, up to 650 blocks away;
+                // capped at the view distance so that aiming far does not load new chunks
+                double reach = Math.min(650.0, level.getServer().getPlayerList().getViewDistance() * 16.0);
+                if (!(player.pick(reach, 0.0F, false) instanceof net.minecraft.world.phys.BlockHitResult hit)
+                        || hit.getType() == net.minecraft.world.phys.HitResult.Type.MISS) {
+                    return InteractionResult.FAIL;
+                }
+                var spot = hit.getBlockPos().relative(hit.getDirection());
                 ForgeRegistries.ENTITY_TYPES.getValue(Identifier.withDefaultNamespace("lightning_bolt"))
                     .spawn(level, spot, EntitySpawnReason.TRIGGERED);
+                // with the rune it also explodes: breaks blocks (about 30% drop) and sets fire
                 if (Arcane.rune(player, "eternium_sword")) {
-                    for (var mob : level.getEntitiesOfClass(Monster.class, new AABB(spot).inflate(4.0))) {
-                        mob.hurtServer(level, level.damageSources().magic(), 10.0F);
-                    }
+                    level.explode(null, spot.getX() + 0.5, spot.getY() + 0.5, spot.getZ() + 0.5, 3.8F, true,
+                        Level.ExplosionInteraction.BLOCK);
                 }
+                stack.hurtAndBreak(1, player, hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
             }
-            case "death" -> {
-                for (var mob : nearby(level, player, 4.0)) {
-                    if (!(mob instanceof EternalMob e && e.kind.isBoss())) {
-                        mob.hurtServer(level, level.damageSources().playerAttack(player), 1000.0F);
-                    }
-                }
-            }
+            case "death" -> endOfLife(level, player);
             default -> {
                 if (player.getHealth() <= 4.0F) return InteractionResult.FAIL;
                 player.setHealth(player.getHealth() - 4.0F);
                 stack.setDamageValue(0);
             }
         }
-        if (!Arcane.has(player, "infinite_necklace")) player.getCooldowns().addCooldown(stack, name.equals("bone_crusher") ? 134 : 100);
+        if (!name.equals("death") && !Arcane.has(player, "infinite_necklace")) player.getCooldowns().addCooldown(stack, name.equals("bone_crusher") ? 134 : 100);
         return InteractionResult.SUCCESS;
+    }
+
+    /**
+     * Death, "End of life", as in the original: every mob within 200 blocks is gone at once, bosses included,
+     * with no drops. The Ender Dragon is spared, or the End would be left without its exit.
+     */
+    private static void endOfLife(ServerLevel level, Player player) {
+        level.playSound(null, player.blockPosition(), ModMobs.sound("death.end_of_life", net.minecraft.sounds.SoundEvents.WITHER_SPAWN),
+            net.minecraft.sounds.SoundSource.PLAYERS, 0.5F, 0.4F / (player.getRandom().nextFloat() * 0.4F + 0.8F));
+        if (player instanceof ServerPlayer server) Net.sendFlashColor(server, 27, 0x66330000);
+        for (var mob : level.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, player.getBoundingBox().inflate(200.0),
+                m -> !(m instanceof net.minecraft.world.entity.boss.enderdragon.EnderDragon))) {
+            mob.discard();
+        }
     }
 
     /** Right-click abilities of the swords registered in EternalCraft.weapon. */
