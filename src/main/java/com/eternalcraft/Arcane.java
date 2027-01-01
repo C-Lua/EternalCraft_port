@@ -291,7 +291,8 @@ final class Arcane {
             run(player, "execute in " + DIMENSION + " run tp " + player.getScoreboardName() + " " + x + " 64 " + z);
             return;
         }
-        if (player.tickCount % 200 == 0) {
+        // extra ghosts (caves and new moon nights) only after the player has killed the Colossus
+        if (player.tickCount % 200 == 0 && Progression.earned(player, "kill_colossus")) {
             hauntedCave(level, player, ecLevel);
             newMoonGhost(level, player);
         }
@@ -348,8 +349,7 @@ final class Arcane {
     }
 
     private static void summonGhost(ServerLevel level, ServerPlayer player, net.minecraft.core.BlockPos pos) {
-        var ghost = ModMobs.TYPES.get(MobKind.NIGHTMARE_GHOST).get().spawn(level, pos, EntitySpawnReason.TRIGGERED);
-        if (ghost != null) player.sendSystemMessage(Component.literal("you feel your nightmares take crawl from below..."));
+        ModMobs.TYPES.get(MobKind.NIGHTMARE_GHOST).get().spawn(level, pos, EntitySpawnReason.TRIGGERED);
     }
 
     /** A new Nightmare Ghost close by shows itself on the screen; at most once every 2 minutes. */

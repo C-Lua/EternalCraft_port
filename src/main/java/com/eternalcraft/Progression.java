@@ -50,6 +50,11 @@ final class Progression {
         int reward = mob instanceof net.minecraft.world.entity.monster.Enemy ? 5 : 1;
         if (mob instanceof EternalMob summon && summon.summoned()) return; // no XP for summons
         if (mob instanceof EternalMob eternal) {
+            // the first Colossus kill wakes the nightmares (checked before the advancement is given)
+            if (eternal.kind == MobKind.COLOSSUS && !earned(p, "kill_colossus")) {
+                p.sendSystemMessage(net.minecraft.network.chat.Component.literal(
+                    "you feel your nightmares take crawl from below..."));
+            }
             award(p, "kill_" + eternal.kind.id);
             hardKill(p, eternal.kind);
             reward = switch (eternal.kind) {
