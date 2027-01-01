@@ -66,6 +66,8 @@ final class Scaling {
     }
 
     static float toughness(Mob mob) {
+        // Infernos takes full damage, whatever the player's level (also the ones already saved)
+        if (mob instanceof EternalMob eternal && eternal.kind == MobKind.INFERNOS) return 1.0F;
         return (float) mob.getPersistentData().getDoubleOr("ec_toughness", 1.0);
     }
 

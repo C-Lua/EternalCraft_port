@@ -14,7 +14,7 @@ In game
 - Commands: /ec  /ec shop  /ec runes  /ec resetmasteries  /ec add damage|health|mining
 
 v91
-- Infernos: no more 30 damage cap per hit; at most 6 Fel Guards alive; health stops at 666 until the last stand.
+- Infernos: no more 30 damage cap per hit or damage reduction from the player's level; at most 6 Fel Guards alive; health stops at 666 until the last stand.
 - Hundir: goes after the player and hits in melee between abilities; the enraged ice vanishes without water.
 - Nightmare Ghost: no natural spawns on the surface (only caves, plus the rare new moon event).
 
