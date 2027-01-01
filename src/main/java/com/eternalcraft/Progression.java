@@ -42,6 +42,32 @@ final class Progression {
         return holder != null && p.getAdvancements().getOrStartProgress(holder).isDone();
     }
 
+    private static final int NIGHTMARE_ARMOR = 0x555C8E, INFERNO_ORANGE = 0xFF5A1F, HUNDIR_ICE = 0x8FD8FF;
+
+    private static net.minecraft.network.chat.Component colored(String text, int color) {
+        return net.minecraft.network.chat.Component.literal(text).withStyle(style -> style.withColor(color));
+    }
+
+    private static void actionBar(ServerPlayer p, String text, int color) {
+        p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetActionBarTextPacket(colored(text, color)));
+    }
+
+    /** The warning after Infernos, 3 s after arriving in the Overworld so the loading screen does not hide it. */
+    static void coldWarning(ServerPlayer p) {
+        var data = p.getPersistentData();
+        if (!data.getBooleanOr("ec_cold", false) || !p.isAlive()) return;
+        if (!p.level().dimension().identifier().toString().equals("minecraft:overworld")) {
+            data.putInt("ec_cold_wait", 0);
+            return;
+        }
+        int wait = data.getIntOr("ec_cold_wait", 0) + 1;
+        data.putInt("ec_cold_wait", wait);
+        if (wait < 60) return;
+        data.remove("ec_cold");
+        data.remove("ec_cold_wait");
+        actionBar(p, "The air feels colder now...", HUNDIR_ICE);
+    }
+
     static void onDeath(LivingDeathEvent event) {
         if (!(event.getSource().getEntity() instanceof ServerPlayer p)
                 || !(event.getEntity() instanceof net.minecraft.world.entity.Mob mob)) return;
@@ -52,8 +78,14 @@ final class Progression {
         if (mob instanceof EternalMob eternal) {
             // the first Colossus kill wakes the nightmares (checked before the advancement is given)
             if (eternal.kind == MobKind.COLOSSUS && !earned(p, "kill_colossus")) {
-                p.sendSystemMessage(net.minecraft.network.chat.Component.literal(
-                    "you feel your nightmares take crawl from below..."));
+                p.sendSystemMessage(colored("You feel your nightmares crawl from below...", NIGHTMARE_ARMOR));
+            }
+            if (eternal.kind == MobKind.NIGHTMARE && !earned(p, "kill_nightmare")) {
+                actionBar(p, "The flames of the Inferno burn...", INFERNO_ORANGE);
+            }
+            // shown only once the player is back in the Overworld (Arcane)
+            if (eternal.kind == MobKind.INFERNOS && !earned(p, "kill_infernos")) {
+                p.getPersistentData().putBoolean("ec_cold", true);
             }
             award(p, "kill_" + eternal.kind.id);
             hardKill(p, eternal.kind);
@@ -205,6 +237,8 @@ final class Progression {
     static void onClone(PlayerEvent.Clone event) {
         if (event.getEntity() instanceof ServerPlayer now && event.getOriginal() instanceof ServerPlayer old) {
             for (String key : new String[]{LEVEL, XP, POINTS, DAMAGE, HEALTH, MINING}) set(now, key, get(old, key));
+            // a warning still waiting to be shown survives death
+            now.getPersistentData().putBoolean("ec_cold", old.getPersistentData().getBooleanOr("ec_cold", false));
             for (int i = 0; i < RuneMenu.SLOTS; i++) {
                 now.getPersistentData().putString(RuneMenu.key(i), old.getPersistentData().getStringOr(RuneMenu.key(i), ""));
             }

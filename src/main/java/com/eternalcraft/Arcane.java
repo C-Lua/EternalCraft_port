@@ -297,6 +297,7 @@ final class Arcane {
             newMoonGhost(level, player);
         }
         apparition(level, player);
+        Progression.coldWarning(player);
         exitPortal(level, player);
     }
 
@@ -359,8 +360,11 @@ final class Arcane {
         long now = level.getGameTime(), next = data.getLongOr("ec_haunt_next", 0L);
         // the second test repairs a timer carried over from another world
         if (now < next && next - now <= 2400) return;
+        // no haunting during the Nightmare fight, nor from anything he brought
+        if (!level.getEntitiesOfClass(EternalMob.class, player.getBoundingBox().inflate(64.0),
+                mob -> mob.kind == MobKind.NIGHTMARE && mob.isAlive()).isEmpty()) return;
         var ghosts = level.getEntitiesOfClass(EternalMob.class, player.getBoundingBox().inflate(32.0),
-            mob -> mob.kind == MobKind.NIGHTMARE_GHOST && mob.isAlive()
+            mob -> mob.kind == MobKind.NIGHTMARE_GHOST && mob.isAlive() && !Nightmare.summonedByHim(mob)
                 && !mob.getPersistentData().getBooleanOr("ec_shown", false));
         if (ghosts.isEmpty()) return;
         var ghost = ghosts.get(0);

@@ -14,6 +14,8 @@ In game
 - Commands: /ec  /ec shop  /ec runes  /ec resetmasteries  /ec add damage|health|mining
 
 v91
+- Story messages on the first kill: Colossus (chat), Nightmare and Infernos (above the XP bar).
+- No haunting near the Nightmare boss.
 - Infernos: no more 30 damage cap per hit or damage reduction from the player's level; at most 6 Fel Guards alive; health stops at 666 until the last stand.
 - Hundir: goes after the player and hits in melee between abilities; the enraged ice vanishes without water.
 - Nightmare Ghost: no natural spawns on the surface. After the first Colossus kill: message in chat, extra ghosts
