@@ -487,10 +487,15 @@ final class Extras {
         if (held.equals("frenetic_sword")) combo(player);
     }
 
+    /** Highest Frenetic Sword combo: +9, or +15 with the Rune of Frenzy. */
+    private static int frenzyCap(Player player) {
+        return Arcane.rune(player, "frenetic") ? 15 : 9;
+    }
+
     private static void combo(ServerPlayer player) {
         var data = player.getPersistentData();
         if (player.tickCount >= data.getIntOr("ec_frenzy_end", 0)) data.putInt("ec_frenzy", 0);
-        data.putInt("ec_frenzy", Math.min(9, data.getIntOr("ec_frenzy", 0) + 1));
+        data.putInt("ec_frenzy", Math.min(frenzyCap(player), data.getIntOr("ec_frenzy", 0) + 1));
         data.putInt("ec_frenzy_end", player.tickCount + FRENZY_TICKS);
         Net.sendStamina(player, data.getIntOr("ec_frenzy", 0), FRENZY_TICKS, FRENZY_TICKS);
     }
@@ -611,7 +616,7 @@ final class Extras {
             ? player.getPersistentData().getIntOr("ec_frenzy", 0) : 0;
         if (frenzy == 0) player.getPersistentData().putInt("ec_frenzy", 0);
         double bonus = 0;
-        if (held.equals("frenetic_sword")) bonus = Arcane.rune(player, "frenetic") ? frenzy * 15.0 / 9 : frenzy;
+        if (held.equals("frenetic_sword")) bonus = Math.min(frenzy, frenzyCap(player));
         if (held.equals("colossus_sword")) bonus = Math.max(0, player.getMaxHealth() - 25);
         if (held.equals("occult_sword")) bonus = Math.min(7, player.getPersistentData().getIntOr("ec_level", 0) / 5);
         modifier(player, Attributes.ATTACK_DAMAGE, "held", bonus);
