@@ -657,7 +657,7 @@ public class EternalMob extends Monster {
         // the Titan takes 35% less damage while he calls the meteors
         if (!forced && kind == MobKind.TITAN && anim == Anim.ARMS_OPEN && extra() == 1) amount *= 0.65F;
         if (!forced && kind == MobKind.NIGHTMARE) {
-            amount = Nightmare.limit(this, amount);
+            amount = Nightmare.limit(this, source.getEntity(), amount);
             if (amount <= 0.0F) return false;
         }
         boolean hurt = super.hurtServer(level, source, amount * kind.damageFactor());

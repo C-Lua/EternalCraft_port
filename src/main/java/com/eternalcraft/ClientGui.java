@@ -211,12 +211,12 @@ public final class ClientGui {
         }
     }
 
-    /** Permafrost Sword: the original channeling bar (100x5, empty at v 77 and full at v 82). */
+    /** Permafrost Sword: the original channeling bar (98x5, empty at v 77 and full at v 82). */
     private static void beamBar(GuiGraphicsExtractor graphics) {
         int max = Net.beamMax;
         var player = Minecraft.getInstance().player;
         if (max <= 0 || player == null) return;
-        int filled = Math.max(0, Math.min(100, 100 * Net.beamLeft / max));
+        int filled = Math.max(0, Math.min(98, 98 * Net.beamLeft / max));
         // original place: bottom, left of the hotbar; on narrow screens it moves above the hearts
         int x = graphics.guiWidth() / 2 - 205 - (player.getOffhandItem().isEmpty() ? 0 : 20);
         int y = graphics.guiHeight() - 15;
@@ -224,7 +224,7 @@ public final class ClientGui {
             x = 2;
             y = graphics.guiHeight() - 62;
         }
-        graphics.blit(GuiPipeline.TEXTURED, BEAM_GUI, x, y, 0, 77, 100, 5, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, BEAM_GUI, x, y, 0, 77, 98, 5, 256, 256);
         if (filled > 0) graphics.blit(GuiPipeline.TEXTURED, BEAM_GUI, x, y, 0, 82, filled, 5, 256, 256);
     }
 
