@@ -1,0 +1,19 @@
+{
+  "display": {
+    "icon": {
+      "id": "eternalcraft:spirit_diamond"
+    },
+    "title": {
+      "translate": "advancement.eternalcraft.xp2"
+    },
+    "description": {
+      "translate": "advancement.eternalcraft.xp2.desc"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "eternalcraft:xp"
+}

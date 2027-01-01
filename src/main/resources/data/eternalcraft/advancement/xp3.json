@@ -1,0 +1,19 @@
+{
+  "display": {
+    "icon": {
+      "id": "eternalcraft:essence_of_colossus"
+    },
+    "title": {
+      "translate": "advancement.eternalcraft.xp3"
+    },
+    "description": {
+      "translate": "advancement.eternalcraft.xp3.desc"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "eternalcraft:xp2"
+}

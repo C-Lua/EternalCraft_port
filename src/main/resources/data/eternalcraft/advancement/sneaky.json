@@ -1,0 +1,19 @@
+{
+  "parent": "eternalcraft:root",
+  "display": {
+    "icon": {
+      "id": "eternalcraft:assassin_boots"
+    },
+    "title": {
+      "translate": "advancement.eternalcraft.sneaky"
+    },
+    "description": {
+      "translate": "advancement.eternalcraft.sneaky.desc"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

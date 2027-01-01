@@ -1,0 +1,19 @@
+{
+  "display": {
+    "icon": {
+      "id": "eternalcraft:titan_spawn_egg"
+    },
+    "title": {
+      "translate": "advancement.eternalcraft.kill_titan"
+    },
+    "description": {
+      "translate": "advancement.eternalcraft.kill_titan.desc"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "eternalcraft:root"
+}

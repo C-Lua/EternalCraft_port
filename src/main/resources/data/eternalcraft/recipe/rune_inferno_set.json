@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " X ",
+    "YZA",
+    " B "
+  ],
+  "key": {
+    "X": "eternalcraft:inferno_helmet",
+    "Y": "eternalcraft:inferno_chestplate",
+    "Z": "eternalcraft:rune",
+    "A": "eternalcraft:inferno_leggings",
+    "B": "eternalcraft:inferno_boots"
+  },
+  "result": {
+    "id": "eternalcraft:rune_inferno_set"
+  }
+}

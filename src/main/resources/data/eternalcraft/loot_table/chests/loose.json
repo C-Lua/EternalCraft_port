@@ -1,0 +1,178 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 15,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "eternalcraft:regeneration_plate",
+          "weight": 500
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eternalcraft:occult_sword",
+          "weight": 200
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eternalcraft:life_reaper",
+          "weight": 200
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eternalcraft:cobalt_chestplate",
+          "weight": 1000
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eternalcraft:cobalt_leggings",
+          "weight": 1000
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eternalcraft:cobalt_helmet",
+          "weight": 1000
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eternalcraft:terrium_helmet",
+          "weight": 1000
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eternalcraft:terrium_chestplate",
+          "weight": 1000
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eternalcraft:terrium_leggings",
+          "weight": 1000
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eternalcraft:terrium_helmet",
+          "weight": 1000
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eternalcraft:terrium_helmet",
+          "weight": 1000
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eternalcraft:korium_chestplate",
+          "weight": 1000
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eternalcraft:korium_leggings",
+          "weight": 1000
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eternalcraft:korium_helmet",
+          "weight": 1000
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eternalcraft:korium_helmet",
+          "weight": 1000
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eternalcraft:felcobalt_helmet",
+          "weight": 1000
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eternalcraft:felcobalt_chestplate",
+          "weight": 1000
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eternalcraft:felcobalt_leggings",
+          "weight": 1000
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eternalcraft:felcobalt_helmet",
+          "weight": 1000
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eternalcraft:frenetic_sword",
+          "weight": 200
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:arrow",
+          "weight": 500,
+          "modifier": [
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 16
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:golden_apple",
+          "weight": 25
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:diamond",
+          "weight": 50
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eternalcraft:plague_sword",
+          "weight": 167
+        },
+        {
+          "type": "minecraft:item",
+          "name": "eternalcraft:rune",
+          "weight": 500
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:emerald",
+          "weight": 500,
+          "modifier": [
+            {
+              "type": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 8158
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "eternalcraft:life_essence",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

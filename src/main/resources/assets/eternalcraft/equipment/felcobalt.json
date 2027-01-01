@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "eternalcraft:felcobalt"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "eternalcraft:felcobalt"
+      }
+    ]
+  }
+}

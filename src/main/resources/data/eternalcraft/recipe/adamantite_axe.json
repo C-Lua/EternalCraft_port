@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "XX",
+    "XY",
+    " Y"
+  ],
+  "key": {
+    "X": "eternalcraft:adamantite_bar",
+    "Y": "minecraft:stick"
+  },
+  "result": {
+    "id": "eternalcraft:adamantite_axe"
+  }
+}

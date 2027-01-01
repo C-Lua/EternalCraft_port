@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "Y",
+    "X"
+  ],
+  "key": {
+    "X": "eternalcraft:permafrost_sword",
+    "Y": "eternalcraft:rune"
+  },
+  "result": {
+    "id": "eternalcraft:rune_permafrost_sword"
+  }
+}

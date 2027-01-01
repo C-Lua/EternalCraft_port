@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "eternalcraft:spirit_diamond"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "eternalcraft:spirit_diamond"
+      }
+    ]
+  }
+}

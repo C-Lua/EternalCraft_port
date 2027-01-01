@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "eternalcraft:permafrost"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "eternalcraft:permafrost"
+      }
+    ]
+  }
+}

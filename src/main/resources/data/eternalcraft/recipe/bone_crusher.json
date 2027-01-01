@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "X",
+    "Y"
+  ],
+  "key": {
+    "X": "eternalcraft:titan_soul",
+    "Y": "eternalcraft:war_hammer"
+  },
+  "result": {
+    "id": "eternalcraft:bone_crusher"
+  }
+}

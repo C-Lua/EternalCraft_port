@@ -1,0 +1,19 @@
+{
+  "display": {
+    "icon": {
+      "id": "eternalcraft:cobalt_sword"
+    },
+    "title": {
+      "translate": "advancement.eternalcraft.attack3"
+    },
+    "description": {
+      "translate": "advancement.eternalcraft.attack3.desc"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "eternalcraft:attack2"
+}

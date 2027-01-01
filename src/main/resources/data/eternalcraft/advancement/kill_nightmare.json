@@ -1,0 +1,19 @@
+{
+  "display": {
+    "icon": {
+      "id": "eternalcraft:nightmare_spawn_egg"
+    },
+    "title": {
+      "translate": "advancement.eternalcraft.kill_nightmare"
+    },
+    "description": {
+      "translate": "advancement.eternalcraft.kill_nightmare.desc"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "eternalcraft:root"
+}

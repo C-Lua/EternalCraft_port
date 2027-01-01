@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/crossbow",
+  "textures": {
+    "layer0": "eternalcraft:item/inferno_bow_loaded"
+  }
+}

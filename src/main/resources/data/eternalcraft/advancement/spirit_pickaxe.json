@@ -1,0 +1,19 @@
+{
+  "display": {
+    "icon": {
+      "id": "eternalcraft:spirit_diamond_pickaxe"
+    },
+    "title": {
+      "translate": "advancement.eternalcraft.spirit_pickaxe"
+    },
+    "description": {
+      "translate": "advancement.eternalcraft.spirit_pickaxe.desc"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "eternalcraft:root"
+}

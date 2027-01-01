@@ -1,0 +1,19 @@
+{
+  "parent": "eternalcraft:kill_colossus",
+  "display": {
+    "icon": {
+      "id": "eternalcraft:colossus_spawn_egg"
+    },
+    "title": {
+      "translate": "advancement.eternalcraft.hard_colossus"
+    },
+    "description": {
+      "translate": "advancement.eternalcraft.hard_colossus.desc"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "parent": "eternalcraft:kill_hundir",
+  "display": {
+    "icon": {
+      "id": "eternalcraft:hundir_spawn_egg"
+    },
+    "title": {
+      "translate": "advancement.eternalcraft.hard_hundir"
+    },
+    "description": {
+      "translate": "advancement.eternalcraft.hard_hundir.desc"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "display": {
+    "icon": {
+      "id": "eternalcraft:infernos_spawn_egg"
+    },
+    "title": {
+      "translate": "advancement.eternalcraft.kill_infernos"
+    },
+    "description": {
+      "translate": "advancement.eternalcraft.kill_infernos.desc"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "eternalcraft:root"
+}

@@ -1,0 +1,19 @@
+{
+  "display": {
+    "icon": {
+      "id": "eternalcraft:decaying_giant_spawn_egg"
+    },
+    "title": {
+      "translate": "advancement.eternalcraft.kill_decaying_giant"
+    },
+    "description": {
+      "translate": "advancement.eternalcraft.kill_decaying_giant.desc"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "eternalcraft:root"
+}

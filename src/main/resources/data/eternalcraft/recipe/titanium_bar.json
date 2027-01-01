@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": "eternalcraft:titanium_ore",
+  "result": {
+    "id": "eternalcraft:titanium_bar"
+  },
+  "experience": 0.0,
+  "cookingtime": 200
+}

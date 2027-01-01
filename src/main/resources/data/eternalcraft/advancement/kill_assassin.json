@@ -1,0 +1,19 @@
+{
+  "display": {
+    "icon": {
+      "id": "eternalcraft:assassin_spawn_egg"
+    },
+    "title": {
+      "translate": "advancement.eternalcraft.kill_assassin"
+    },
+    "description": {
+      "translate": "advancement.eternalcraft.kill_assassin.desc"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "eternalcraft:root"
+}

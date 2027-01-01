@@ -1,0 +1,19 @@
+{
+  "display": {
+    "icon": {
+      "id": "eternalcraft:cobalt_bar"
+    },
+    "title": {
+      "translate": "advancement.eternalcraft.xp"
+    },
+    "description": {
+      "translate": "advancement.eternalcraft.xp.desc"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "eternalcraft:root"
+}

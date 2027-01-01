@@ -1,0 +1,19 @@
+{
+  "display": {
+    "icon": {
+      "id": "eternalcraft:nightmare_necklace"
+    },
+    "title": {
+      "translate": "advancement.eternalcraft.kill_nightmare_ghost"
+    },
+    "description": {
+      "translate": "advancement.eternalcraft.kill_nightmare_ghost.desc"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "eternalcraft:root"
+}

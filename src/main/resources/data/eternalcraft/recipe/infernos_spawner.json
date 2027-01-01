@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "X",
+    "Y",
+    "Y"
+  ],
+  "key": {
+    "X": "eternalcraft:infernal_gem",
+    "Y": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "eternalcraft:infernos_spawner"
+  }
+}

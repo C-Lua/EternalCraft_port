@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "Y",
+    "X"
+  ],
+  "key": {
+    "X": "eternalcraft:essence_of_colossus",
+    "Y": "eternalcraft:rune"
+  },
+  "result": {
+    "id": "eternalcraft:colossus_spawner"
+  }
+}

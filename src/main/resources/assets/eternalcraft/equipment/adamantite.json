@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "eternalcraft:adamantite"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "eternalcraft:adamantite"
+      }
+    ]
+  }
+}

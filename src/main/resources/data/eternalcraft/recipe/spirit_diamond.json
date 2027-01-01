@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "XXX",
+    "XYX",
+    "XXX"
+  ],
+  "key": {
+    "X": "eternalcraft:spirit_dust",
+    "Y": "minecraft:diamond"
+  },
+  "result": {
+    "id": "eternalcraft:spirit_diamond"
+  }
+}

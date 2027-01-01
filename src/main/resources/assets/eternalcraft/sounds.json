@@ -1,0 +1,469 @@
+{
+  "assassin.ambient": {
+    "sounds": [
+      "eternalcraft:assassin",
+      "eternalcraft:assassin2",
+      "eternalcraft:assassin3",
+      "eternalcraft:assassin4"
+    ]
+  },
+  "assassin.death": {
+    "sounds": [
+      "eternalcraft:assassindeath"
+    ]
+  },
+  "ghoul.ambient": {
+    "sounds": [
+      "eternalcraft:ghoul",
+      "eternalcraft:ghoul2"
+    ]
+  },
+  "ghoul.death": {
+    "sounds": [
+      "eternalcraft:ghouldeath"
+    ]
+  },
+  "wraith.ambient": {
+    "sounds": [
+      "eternalcraft:wraith",
+      "eternalcraft:wraith2",
+      "eternalcraft:wraith3",
+      "eternalcraft:wraith4"
+    ]
+  },
+  "wraith.hurt": {
+    "sounds": [
+      "eternalcraft:reaperhurt",
+      "eternalcraft:reaperhurt2"
+    ]
+  },
+  "wraith.death": {
+    "sounds": [
+      "eternalcraft:wraithdeath"
+    ]
+  },
+  "decaying_giant.ambient": {
+    "sounds": [
+      "eternalcraft:bilespitter",
+      "eternalcraft:bilespitter2",
+      "eternalcraft:bilespitter3"
+    ]
+  },
+  "decaying_giant.melee": {
+    "sounds": [
+      "eternalcraft:bilespitter2"
+    ]
+  },
+  "decaying_giant.spit": {
+    "sounds": [
+      "eternalcraft:bilespitter"
+    ]
+  },
+  "decaying_giant.death": {
+    "sounds": [
+      "eternalcraft:bilespitterdeath"
+    ]
+  },
+  "nether_hound.hurt": {
+    "sounds": [
+      "eternalcraft:colossushurt",
+      "eternalcraft:colossushurt2",
+      "eternalcraft:colossushurt3"
+    ]
+  },
+  "nether_hound.death": {
+    "sounds": [
+      "eternalcraft:colossusdeath"
+    ]
+  },
+  "ice_elemental.ambient": {
+    "sounds": [
+      "eternalcraft:iceelemental/living1",
+      "eternalcraft:iceelemental/living2",
+      "eternalcraft:iceelemental/living3",
+      "eternalcraft:iceelemental/living4"
+    ]
+  },
+  "ice_elemental.hurt": {
+    "sounds": [
+      "eternalcraft:iceelemental/hurt1",
+      "eternalcraft:iceelemental/hurt2",
+      "eternalcraft:iceelemental/hurt3"
+    ]
+  },
+  "ice_elemental.death": {
+    "sounds": [
+      "eternalcraft:iceelemental/death"
+    ]
+  },
+  "titan.ambient": {
+    "sounds": [
+      "eternalcraft:titan",
+      "eternalcraft:titan2"
+    ]
+  },
+  "titan.hurt": {
+    "sounds": [
+      "eternalcraft:titanhurt",
+      "eternalcraft:titanhurt2"
+    ]
+  },
+  "titan.death": {
+    "sounds": [
+      "eternalcraft:titandeath"
+    ]
+  },
+  "nightmare.ambient": {
+    "sounds": [
+      "eternalcraft:nightmare_boss/nightmare",
+      "eternalcraft:nightmare_boss/nightmare2",
+      "eternalcraft:nightmare_boss/nightmare3",
+      "eternalcraft:nightmare_boss/nightmare4",
+      "eternalcraft:nightmare_boss/nightmare5",
+      "eternalcraft:nightmare_boss/nightmare6"
+    ]
+  },
+  "nightmare.hurt": {
+    "sounds": [
+      "eternalcraft:nightmare_boss/nightmarehurt",
+      "eternalcraft:nightmare_boss/nightmarehurt2",
+      "eternalcraft:nightmare_boss/nightmarehurt3",
+      "eternalcraft:nightmare_boss/nightmarehurt4"
+    ]
+  },
+  "nightmare.death": {
+    "sounds": [
+      "eternalcraft:nightmaredeath"
+    ]
+  },
+  "juggernaut.ambient": {
+    "sounds": [
+      "eternalcraft:juggernaut",
+      "eternalcraft:juggernaut2"
+    ]
+  },
+  "juggernaut.hurt": {
+    "sounds": [
+      "eternalcraft:juggernauthurt",
+      "eternalcraft:juggernauthurt2",
+      "eternalcraft:juggernauthurt3",
+      "eternalcraft:juggernauthurt4"
+    ]
+  },
+  "juggernaut.death": {
+    "sounds": [
+      "eternalcraft:juggernautdeath"
+    ]
+  },
+  "colossus.hurt": {
+    "sounds": [
+      "eternalcraft:colossushurt",
+      "eternalcraft:colossushurt2"
+    ]
+  },
+  "colossus.rupture": {
+    "sounds": [
+      "eternalcraft:abyssalscepterdemorph"
+    ]
+  },
+  "colossus.death": {
+    "sounds": [
+      "eternalcraft:colossusdeath"
+    ]
+  },
+  "reaper.ambient": {
+    "sounds": [
+      "eternalcraft:reaper",
+      "eternalcraft:reaper2"
+    ]
+  },
+  "reaper.hurt": {
+    "sounds": [
+      "eternalcraft:reaperhurt",
+      "eternalcraft:reaperhurt2"
+    ]
+  },
+  "reaper.death": {
+    "sounds": [
+      "eternalcraft:reaperdeath"
+    ]
+  },
+  "hundir.hurt": {
+    "sounds": [
+      "eternalcraft:iceboss/hurt",
+      "eternalcraft:iceboss/hurt2",
+      "eternalcraft:iceboss/hurt3"
+    ]
+  },
+  "hundir.death": {
+    "sounds": [
+      "eternalcraft:iceboss/death"
+    ]
+  },
+  "infernos.hurt": {
+    "sounds": [
+      "eternalcraft:netherboss/hit"
+    ]
+  },
+  "infernos.death": {
+    "sounds": [
+      "eternalcraft:netherboss/death"
+    ]
+  },
+  "titan.smash": {
+    "sounds": [
+      "eternalcraft:titansmash"
+    ]
+  },
+  "nightmare.laststand": {
+    "sounds": [
+      "eternalcraft:nightmarelaststand"
+    ]
+  },
+  "music.titan": {
+    "sounds": [
+      {
+        "name": "eternalcraft:music/titan",
+        "stream": true
+      }
+    ]
+  },
+  "music.nightmare": {
+    "sounds": [
+      {
+        "name": "eternalcraft:music/nightmare",
+        "stream": true
+      }
+    ]
+  },
+  "music.colossus": {
+    "sounds": [
+      {
+        "name": "eternalcraft:music/colossus",
+        "stream": true
+      }
+    ]
+  },
+  "music.infernos": {
+    "sounds": [
+      {
+        "name": "eternalcraft:music/infernos",
+        "stream": true
+      }
+    ]
+  },
+  "music.hundir": {
+    "sounds": [
+      {
+        "name": "eternalcraft:music/hundir",
+        "stream": true
+      }
+    ]
+  },
+  "music.hundir_end": {
+    "sounds": [
+      {
+        "name": "eternalcraft:music/hundir_end",
+        "stream": true
+      }
+    ]
+  },
+  "voidboss.preview": {
+    "sounds": [
+      "eternalcraft:voidboss/preview"
+    ]
+  },
+  "masteries": {
+    "sounds": [
+      "eternalcraft:masteries"
+    ]
+  },
+  "ice_elemental.shoot": {
+    "sounds": [
+      "eternalcraft:iceelemental/shoot"
+    ]
+  },
+  "hundir.ambient": {
+    "sounds": [
+      "eternalcraft:iceboss/chill",
+      "eternalcraft:iceboss/chill2",
+      "eternalcraft:iceboss/chill3"
+    ]
+  },
+  "hundir.start": {
+    "sounds": [
+      "eternalcraft:iceboss/start"
+    ]
+  },
+  "hundir.final": {
+    "sounds": [
+      "eternalcraft:iceboss/final"
+    ]
+  },
+  "hundir.freeze": {
+    "sounds": [
+      "eternalcraft:iceboss/freeze"
+    ]
+  },
+  "hundir.freeze2": {
+    "sounds": [
+      "eternalcraft:iceboss/freeze2"
+    ]
+  },
+  "hundir.freeze3": {
+    "sounds": [
+      "eternalcraft:iceboss/freeze3"
+    ]
+  },
+  "hundir.icevortex": {
+    "sounds": [
+      "eternalcraft:iceboss/icevortex"
+    ]
+  },
+  "hundir.iceblast": {
+    "sounds": [
+      "eternalcraft:iceboss/iceblast"
+    ]
+  },
+  "hundir.iceblastthrow": {
+    "sounds": [
+      "eternalcraft:iceboss/iceblastthrow"
+    ]
+  },
+  "hundir.iceblastexplode": {
+    "sounds": [
+      "eternalcraft:iceboss/iceblastexplode"
+    ]
+  },
+  "hundir.charge": {
+    "sounds": [
+      "eternalcraft:iceboss/charge"
+    ]
+  },
+  "hundir.charge2": {
+    "sounds": [
+      "eternalcraft:iceboss/charge2"
+    ]
+  },
+  "hundir.charge3": {
+    "sounds": [
+      "eternalcraft:iceboss/charge3"
+    ]
+  },
+  "hundir.cascade": {
+    "sounds": [
+      "eternalcraft:iceboss/cascade"
+    ]
+  },
+  "hundir.hail": {
+    "sounds": [
+      "eternalcraft:iceboss/hail"
+    ]
+  },
+  "nightmare_ghost.haunt": {
+    "sounds": [
+      "eternalcraft:nightmareghost3",
+      "eternalcraft:nightmareghost4",
+      "eternalcraft:nightmareghost5",
+      "eternalcraft:nightmareghost7",
+      "eternalcraft:nightmareghost9"
+    ]
+  },
+  "nightmare_ghost.dash": {
+    "sounds": [
+      "eternalcraft:nightmaredash"
+    ]
+  },
+  "nightmare_ghost.hit": {
+    "sounds": [
+      "eternalcraft:nightmaredark",
+      "eternalcraft:nightmaredark2",
+      "eternalcraft:nightmaredark3"
+    ]
+  },
+  "infernos.burn": {
+    "sounds": [
+      "eternalcraft:netherboss/burn",
+      "eternalcraft:netherboss/burn2"
+    ]
+  },
+  "infernos.conflagrate": {
+    "sounds": [
+      "eternalcraft:netherboss/conflagrate",
+      "eternalcraft:netherboss/conflagrate2"
+    ]
+  },
+  "infernos.doomed": {
+    "sounds": [
+      "eternalcraft:netherboss/doomed",
+      "eternalcraft:netherboss/doomed2"
+    ]
+  },
+  "infernos.fireball": {
+    "sounds": [
+      "eternalcraft:netherboss/fireball",
+      "eternalcraft:netherboss/fireball2"
+    ]
+  },
+  "infernos.firestorm": {
+    "sounds": [
+      "eternalcraft:netherboss/firestorm",
+      "eternalcraft:netherboss/firestorm2"
+    ]
+  },
+  "infernos.hit": {
+    "sounds": [
+      "eternalcraft:netherboss/hit",
+      "eternalcraft:netherboss/hit2",
+      "eternalcraft:netherboss/hit3",
+      "eternalcraft:netherboss/hit4"
+    ]
+  },
+  "infernos.leap": {
+    "sounds": [
+      "eternalcraft:netherboss/leap"
+    ]
+  },
+  "infernos.soulmark": {
+    "sounds": [
+      "eternalcraft:netherboss/soulmark"
+    ]
+  },
+  "infernos.tasteflame": {
+    "sounds": [
+      "eternalcraft:netherboss/tasteflame"
+    ]
+  },
+  "nightmare.add": {
+    "sounds": [
+      "eternalcraft:nightmare_boss/nightmareadd"
+    ]
+  },
+  "nightmare.confusion": {
+    "sounds": [
+      "eternalcraft:nightmare_boss/nightmareconfusion"
+    ]
+  },
+  "nightmare.dark": {
+    "sounds": [
+      "eternalcraft:nightmare_boss/nightmaredark",
+      "eternalcraft:nightmare_boss/nightmaredark2",
+      "eternalcraft:nightmare_boss/nightmaredark3"
+    ]
+  },
+  "nightmare.dash": {
+    "sounds": [
+      "eternalcraft:nightmare_boss/nightmaredash"
+    ]
+  },
+  "nightmare.laugh": {
+    "sounds": [
+      "eternalcraft:nightmare_boss/nightmarelaugh"
+    ]
+  },
+  "nightmare.missile": {
+    "sounds": [
+      "eternalcraft:nightmare_boss/nightmaremissile"
+    ]
+  }
+}

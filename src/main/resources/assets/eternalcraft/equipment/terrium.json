@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "eternalcraft:terrium"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "eternalcraft:terrium"
+      }
+    ]
+  }
+}

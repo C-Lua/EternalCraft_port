@@ -1,0 +1,19 @@
+{
+  "display": {
+    "icon": {
+      "id": "eternalcraft:abyssal_scepter"
+    },
+    "title": {
+      "translate": "advancement.eternalcraft.zombie"
+    },
+    "description": {
+      "translate": "advancement.eternalcraft.zombie.desc"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "eternalcraft:root"
+}

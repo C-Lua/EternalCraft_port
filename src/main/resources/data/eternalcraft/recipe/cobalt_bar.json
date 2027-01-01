@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": "eternalcraft:cobalt_ore",
+  "result": {
+    "id": "eternalcraft:cobalt_bar"
+  },
+  "experience": 0.0,
+  "cookingtime": 200
+}

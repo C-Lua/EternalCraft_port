@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "X",
+    "Y",
+    "Z"
+  ],
+  "key": {
+    "X": "#minecraft:beds",
+    "Y": "minecraft:ender_pearl",
+    "Z": "minecraft:redstone"
+  },
+  "result": {
+    "id": "eternalcraft:home_pearl"
+  }
+}

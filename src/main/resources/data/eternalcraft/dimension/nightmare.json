@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:the_end",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "minecraft:the_void",
+      "features": false,
+      "lakes": false,
+      "layers": [
+        {
+          "block": "minecraft:air",
+          "height": 56
+        },
+        {
+          "block": "minecraft:obsidian",
+          "height": 8
+        }
+      ],
+      "structure_overrides": []
+    }
+  }
+}

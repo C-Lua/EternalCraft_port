@@ -1,0 +1,19 @@
+{
+  "display": {
+    "icon": {
+      "id": "eternalcraft:eternium_bar"
+    },
+    "title": {
+      "translate": "advancement.eternalcraft.root"
+    },
+    "description": {
+      "translate": "advancement.eternalcraft.root.desc"
+    },
+    "background": "minecraft:gui/advancements/backgrounds/stone"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " X ",
+    "YZA",
+    " B "
+  ],
+  "key": {
+    "X": "eternalcraft:nightmare_helmet",
+    "Y": "eternalcraft:nightmare_chestplate",
+    "Z": "eternalcraft:rune",
+    "A": "eternalcraft:nightmare_leggings",
+    "B": "eternalcraft:nightmare_boots"
+  },
+  "result": {
+    "id": "eternalcraft:rune_nightmare"
+  }
+}

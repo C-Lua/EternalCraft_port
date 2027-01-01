@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": "eternalcraft:felcobalt_ore",
+  "result": {
+    "id": "eternalcraft:felcobalt_bar"
+  },
+  "experience": 0.0,
+  "cookingtime": 200
+}

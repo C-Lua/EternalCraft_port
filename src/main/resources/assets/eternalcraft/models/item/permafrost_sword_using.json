@@ -1,0 +1,39 @@
+{
+  "parent": "eternalcraft:item/permafrost_sword",
+  "display": {
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        -90,
+        122
+      ],
+      "translation": [
+        1.13,
+        2.6,
+        -1.5
+      ],
+      "scale": [
+        0.68,
+        0.68,
+        0.68
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        90,
+        -122
+      ],
+      "translation": [
+        1.13,
+        2.6,
+        -1.5
+      ],
+      "scale": [
+        0.68,
+        0.68,
+        0.68
+      ]
+    }
+  }
+}

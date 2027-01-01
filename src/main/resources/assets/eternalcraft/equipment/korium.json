@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "eternalcraft:korium"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "eternalcraft:korium"
+      }
+    ]
+  }
+}

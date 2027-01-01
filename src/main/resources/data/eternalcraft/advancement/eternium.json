@@ -1,0 +1,19 @@
+{
+  "display": {
+    "icon": {
+      "id": "eternalcraft:eternium_ore"
+    },
+    "title": {
+      "translate": "advancement.eternalcraft.eternium"
+    },
+    "description": {
+      "translate": "advancement.eternalcraft.eternium.desc"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "eternalcraft:spirit_pickaxe"
+}

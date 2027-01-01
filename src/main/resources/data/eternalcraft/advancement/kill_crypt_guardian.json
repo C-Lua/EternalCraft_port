@@ -1,0 +1,19 @@
+{
+  "display": {
+    "icon": {
+      "id": "eternalcraft:crypt_guardian_spawn_egg"
+    },
+    "title": {
+      "translate": "advancement.eternalcraft.kill_crypt_guardian"
+    },
+    "description": {
+      "translate": "advancement.eternalcraft.kill_crypt_guardian.desc"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "eternalcraft:root"
+}

@@ -1,0 +1,1 @@
+{"parent": "minecraft:item/generated", "textures": {"layer0": "eternalcraft:item/ice_bolt"}, "display": {"ground": {"translation": [0, 2, 0], "scale": [6.0, 6.0, 6.0]}}}

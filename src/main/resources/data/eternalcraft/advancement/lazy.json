@@ -1,0 +1,19 @@
+{
+  "display": {
+    "icon": {
+      "id": "eternalcraft:home_pearl"
+    },
+    "title": {
+      "translate": "advancement.eternalcraft.lazy"
+    },
+    "description": {
+      "translate": "advancement.eternalcraft.lazy.desc"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "eternalcraft:root"
+}

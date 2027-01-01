@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "eternalcraft:nightmare"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "eternalcraft:nightmare"
+      }
+    ]
+  }
+}

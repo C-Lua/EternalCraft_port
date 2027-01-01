@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " X ",
+    "YZA",
+    " B "
+  ],
+  "key": {
+    "X": "eternalcraft:colossus_helmet",
+    "Y": "eternalcraft:colossus_chestplate",
+    "Z": "eternalcraft:rune",
+    "A": "eternalcraft:colossus_leggings",
+    "B": "eternalcraft:colossus_boots"
+  },
+  "result": {
+    "id": "eternalcraft:rune_colossus"
+  }
+}

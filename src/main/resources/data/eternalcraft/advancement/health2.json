@@ -1,0 +1,19 @@
+{
+  "display": {
+    "icon": {
+      "id": "eternalcraft:titanium_chestplate"
+    },
+    "title": {
+      "translate": "advancement.eternalcraft.health2"
+    },
+    "description": {
+      "translate": "advancement.eternalcraft.health2.desc"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "eternalcraft:health1"
+}

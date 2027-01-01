@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "XXX",
+    "XYX",
+    "XXX"
+  ],
+  "key": {
+    "X": "minecraft:blaze_powder",
+    "Y": "minecraft:diamond"
+  },
+  "result": {
+    "id": "eternalcraft:infernal_gem"
+  }
+}

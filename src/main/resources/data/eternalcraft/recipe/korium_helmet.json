@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "XXX",
+    "X X"
+  ],
+  "key": {
+    "X": "eternalcraft:korium_bar"
+  },
+  "result": {
+    "id": "eternalcraft:korium_helmet"
+  }
+}

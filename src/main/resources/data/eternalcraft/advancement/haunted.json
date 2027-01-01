@@ -1,0 +1,19 @@
+{
+  "display": {
+    "icon": {
+      "id": "eternalcraft:nightmare_ghost_spawn_egg"
+    },
+    "title": {
+      "translate": "advancement.eternalcraft.haunted"
+    },
+    "description": {
+      "translate": "advancement.eternalcraft.haunted.desc"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "eternalcraft:root"
+}

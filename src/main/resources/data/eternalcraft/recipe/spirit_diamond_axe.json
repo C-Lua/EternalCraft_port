@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "XX",
+    "XY",
+    " Y"
+  ],
+  "key": {
+    "X": "eternalcraft:spirit_diamond",
+    "Y": "minecraft:stick"
+  },
+  "result": {
+    "id": "eternalcraft:spirit_diamond_axe"
+  }
+}

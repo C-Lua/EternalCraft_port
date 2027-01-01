@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " X ",
+    "YZA",
+    " B "
+  ],
+  "key": {
+    "X": "eternalcraft:spirit_diamond_helmet",
+    "Y": "eternalcraft:spirit_diamond_chestplate",
+    "Z": "eternalcraft:rune",
+    "A": "eternalcraft:spirit_diamond_leggings",
+    "B": "eternalcraft:spirit_diamond_boots"
+  },
+  "result": {
+    "id": "eternalcraft:rune_spirit_diamond"
+  }
+}

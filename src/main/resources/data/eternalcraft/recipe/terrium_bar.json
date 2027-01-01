@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": "eternalcraft:terrium_ore",
+  "result": {
+    "id": "eternalcraft:terrium_bar"
+  },
+  "experience": 0.0,
+  "cookingtime": 200
+}

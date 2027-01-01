@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " X ",
+    "YZA",
+    " B "
+  ],
+  "key": {
+    "X": "eternalcraft:force_helmet",
+    "Y": "eternalcraft:force_chestplate",
+    "Z": "eternalcraft:rune",
+    "A": "eternalcraft:force_leggings",
+    "B": "eternalcraft:force_boots"
+  },
+  "result": {
+    "id": "eternalcraft:rune_titan"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "XZX",
+    "XYX",
+    " X "
+  ],
+  "key": {
+    "X": "minecraft:bone",
+    "Y": "minecraft:rotten_flesh",
+    "Z": "eternalcraft:spirit_diamond"
+  },
+  "result": {
+    "id": "eternalcraft:abyssal_scepter"
+  }
+}
