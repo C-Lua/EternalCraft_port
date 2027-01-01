@@ -218,7 +218,6 @@ final class Arcane {
         ServerLevel level = (ServerLevel) player.level();
         var data = player.getPersistentData();
         int ecLevel = data.getIntOr("ec_level", 0);
-        boolean low = player.getHealth() < player.getMaxHealth() / 4;
 
         double attack = 0;
         if (rune(player, "colossus_damage")) attack += Math.floor(player.getMaxHealth() * 0.125F);
@@ -249,10 +248,6 @@ final class Arcane {
         }
         if (rune(player, "assassin") && player.isShiftKeyDown()) effect(player, MobEffects.INVISIBILITY, 0);
         if (rune(player, "spirit_diamond")) effect(player, MobEffects.SPEED, 0);
-        if (rune(player, "regeneration")) effect(player, MobEffects.REGENERATION, 0);
-        if (low && rune(player, "living")) {
-            effect(player, MobEffects.REGENERATION, 1);
-        }
         if (rune(player, "water") && player.isInWater()) player.heal(0.5F);
         if (rune(player, "colossus") && player.tickCount - player.getLastHurtByMobTimestamp() > 140
                 && player.getAbsorptionAmount() < 9.0F) {
