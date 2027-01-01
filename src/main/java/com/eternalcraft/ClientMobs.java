@@ -222,7 +222,7 @@ public final class ClientMobs {
             ArmedEntityRenderState.extractArmedEntityRenderState(mob, state, items, partialTick);
             state.kind = mob.kind;
             state.anim = mob.anim();
-            state.swing = mob.getAttackAnim(partialTick);
+            state.swing = state.swingAnimation;
             state.headless = mob.headless();
             state.extra = mob.extra();
             if (mob.kind == MobKind.JUGGERNAUT && state.extra == 1) state.hasRedOverlay = true;
