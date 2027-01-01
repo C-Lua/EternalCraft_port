@@ -16,11 +16,13 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
+import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.registries.ForgeRegistries;
 
 /** Nightmare, ported from EntityNightmare, EntityNightmareMissile and the two "Add" mobs. Server side. */
@@ -161,14 +163,39 @@ final class Nightmare {
     // ---- hits ----
 
     /** Damage he actually takes; 0 means the hit is ignored. */
-    static float limit(EternalMob boss, float amount) {
+    static float limit(EternalMob boss, Entity attacker, float amount) {
         var data = boss.getPersistentData();
         if (boss.level() instanceof ServerLevel level && boss.getRandom().nextInt(5) == 0
                 && !data.getBooleanOr("ec_phase2", false)) {
             teleport(boss, level);
         }
         if (data.getBooleanOr("ec_phase2", false)) return 0.0F;
-        return Math.min(amount, data.getBooleanOr("ec_last", false) ? 1.0F : 20.0F);
+        // the level scaling divides the damage afterwards: the limit is on what he really takes
+        float most = data.getBooleanOr("ec_last", false) ? 1.0F : cap(boss, attacker) * Scaling.toughness(boss);
+        return Math.min(amount, most);
+    }
+
+    /** 10 per hit until the player has beaten him once, then 20. Chosen on the first hit of each fight. */
+    private static float cap(EternalMob boss, Entity attacker) {
+        var data = boss.getPersistentData();
+        int cap = data.getIntOr("ec_cap", 0);
+        if (cap == 0) {
+            ServerPlayer player = attacker instanceof ServerPlayer hitter ? hitter
+                : boss.getTarget() instanceof ServerPlayer target ? target : null;
+            if (player == null) return 10.0F;
+            cap = Progression.earned(player, "kill_nightmare") ? 20 : 10;
+            data.putInt("ec_cap", cap);
+        }
+        return cap;
+    }
+
+    /** Runs after the other damage changes, so that bonuses (Fatality) can't go over the limit. */
+    static void onHurt(LivingHurtEvent event) {
+        if (!(event.getEntity() instanceof EternalMob boss) || boss.kind != MobKind.NIGHTMARE
+                || event.getSource().is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) return;
+        float most = boss.getPersistentData().getBooleanOr("ec_last", false)
+            ? 1.0F : cap(boss, event.getSource().getEntity());
+        event.setAmount(Math.min(event.getAmount(), most));
     }
 
     static void onHit(EternalMob boss, ServerPlayer victim) {

@@ -156,6 +156,7 @@ public final class EternalCraft {
         net.minecraftforge.event.entity.living.LivingHurtEvent.BUS.addListener(Extras::onHurt);
         net.minecraftforge.event.entity.living.LivingHurtEvent.BUS.addListener(Combat::onHurt);
         net.minecraftforge.event.entity.living.LivingHurtEvent.BUS.addListener(Scaling::onHurt);
+        net.minecraftforge.event.entity.living.LivingHurtEvent.BUS.addListener(Nightmare::onHurt);
         net.minecraftforge.event.entity.EntityJoinLevelEvent.BUS.addListener(Scaling::onJoin);
         net.minecraftforge.event.entity.player.PlayerEvent.BreakSpeed.BUS.addListener(Mining::onBreakSpeed);
         net.minecraftforge.event.entity.living.LivingDamageEvent.BUS.addListener(Extras::onDamage);

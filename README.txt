@@ -13,6 +13,12 @@ In game
 - Runes only work inside the 3 rune slots.
 - Commands: /ec  /ec shop  /ec runes  /ec resetmasteries  /ec add damage|health|mining
 
+v92
+- Nightmare takes at most 10 damage per hit until you have beaten him once, then 20 (bonuses can't go over it).
+- Nightmare Necklace: no longer drawn on the character when worn.
+- Permafrost Sword bar: drawn at the art's real width.
+- Frenetic Sword bar uses the same original art (blue, red when about to run out).
+
 v91
 - Story messages on the first kill: Colossus (chat), Nightmare and Infernos (above the XP bar).
 - No haunting near the Nightmare boss.
