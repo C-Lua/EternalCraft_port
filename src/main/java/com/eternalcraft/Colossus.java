@@ -245,7 +245,6 @@ final class Colossus {
             target.getY() + target.getBbHeight() / 2 - (boss.getY() + boss.getBbHeight() / 2),
             target.getZ() - boss.getZ() + random.nextGaussian() * spread).normalize();
         SANDS.add(sand);
-        if (boss.animTicks % 8 == 0) boss.playSound(SoundEvents.SNOWBALL_THROW, 2.0F, 0.5F);
     }
 
     private static void boulder(EternalMob boss, boolean spawns) {
