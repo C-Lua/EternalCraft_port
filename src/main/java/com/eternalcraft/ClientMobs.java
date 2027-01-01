@@ -27,7 +27,7 @@ import net.minecraftforge.eventbus.api.bus.BusGroup;
 import net.minecraftforge.registries.DeferredRegister;
 
 public final class ClientMobs {
-    private static final Map<MobKind, Supplier<LayerDefinition>> MODELS = Map.ofEntries(Map.entry(MobKind.ASSASSIN, EternalModels::assassin), Map.entry(MobKind.GHOUL, EternalModels::ghoul), Map.entry(MobKind.STONE_CREEPER, EternalModels::stone_creeper), Map.entry(MobKind.WRAITH, EternalModels::wraith), Map.entry(MobKind.DECAYING_GIANT, EternalModels::decaying_giant), Map.entry(MobKind.FEL_GUARD, EternalModels::fel_guard), Map.entry(MobKind.NETHER_HOUND, EternalModels::nether_hound), Map.entry(MobKind.ICE_ELEMENTAL, EternalModels::ice_elemental), Map.entry(MobKind.SKELETAL_WARRIOR, EternalModels::skeletal_warrior), Map.entry(MobKind.SKELETAL_LEADER, EternalModels::skeletal_warrior), Map.entry(MobKind.CRYPT_GUARDIAN, EternalModels::crypt_guardian), Map.entry(MobKind.TITAN, EternalModels::titan), Map.entry(MobKind.NIGHTMARE, EternalModels::nightmare), Map.entry(MobKind.JUGGERNAUT, EternalModels::juggernaut), Map.entry(MobKind.COLOSSUS, EternalModels::colossus), Map.entry(MobKind.HUNDIR, EternalModels::hundir), Map.entry(MobKind.INFERNOS, EternalModels::infernos), Map.entry(MobKind.REAPER, EternalModels::assassin), Map.entry(MobKind.LEVIATHAN, EternalModels::assassin), Map.entry(MobKind.SPIRIT_WALKER, EternalModels::ghoul), Map.entry(MobKind.NIGHTMARE_GHOST, EternalModels::nightmare));
+    private static final Map<MobKind, Supplier<LayerDefinition>> MODELS = Map.ofEntries(Map.entry(MobKind.ASSASSIN, EternalModels::assassin), Map.entry(MobKind.GHOUL, EternalModels::ghoul), Map.entry(MobKind.STONE_CREEPER, EternalModels::stone_creeper), Map.entry(MobKind.WRAITH, EternalModels::wraith), Map.entry(MobKind.DECAYING_GIANT, EternalModels::decaying_giant), Map.entry(MobKind.FEL_GUARD, EternalModels::fel_guard), Map.entry(MobKind.NETHER_HOUND, EternalModels::nether_hound), Map.entry(MobKind.ICE_ELEMENTAL, EternalModels::ice_elemental), Map.entry(MobKind.SKELETAL_WARRIOR, EternalModels::skeletal_warrior), Map.entry(MobKind.CRYPT_GUARDIAN, EternalModels::crypt_guardian), Map.entry(MobKind.TITAN, EternalModels::titan), Map.entry(MobKind.NIGHTMARE, EternalModels::nightmare), Map.entry(MobKind.JUGGERNAUT, EternalModels::juggernaut), Map.entry(MobKind.COLOSSUS, EternalModels::colossus), Map.entry(MobKind.HUNDIR, EternalModels::hundir), Map.entry(MobKind.INFERNOS, EternalModels::infernos), Map.entry(MobKind.REAPER, EternalModels::assassin), Map.entry(MobKind.LEVIATHAN, EternalModels::assassin), Map.entry(MobKind.SPIRIT_WALKER, EternalModels::ghoul), Map.entry(MobKind.NIGHTMARE_GHOST, EternalModels::nightmare));
 
     private static Identifier id(String path) {
         return Identifier.fromNamespaceAndPath(EternalCraft.MODID, path);
@@ -125,7 +125,7 @@ public final class ClientMobs {
             root().translateAndRotate(poseStack);
             // empty hands: the sword is put away for these
             if (state.kind == MobKind.SKELETAL_WARRIOR
-                    && (state.anim == Anim.RPS || state.anim == Anim.CLAP || state.anim == Anim.KNEEL)) {
+                    && (state.anim == Anim.RPS || state.anim == Anim.CLAP)) {
                 poseStack.scale(0.0F, 0.0F, 0.0F);
                 return;
             }
@@ -156,6 +156,15 @@ public final class ClientMobs {
                 return;
             }
             root().getChild(arm == HumanoidArm.RIGHT ? "rightarm" : "leftarm").translateAndRotate(poseStack);
+            // the dance twirls the sword around the grip; it ends on whole turns
+            if (state.kind == MobKind.SKELETAL_WARRIOR && state.anim == Anim.DANCE && arm == HumanoidArm.RIGHT) {
+                float turns = Math.min(1.0F, state.animTime / 95.0F);
+                float angle = turns * turns * (3.0F - 2.0F * turns) * 10.0F * Mth.TWO_PI;
+                poseStack.translate(-1.0F / 16.0F, 8.56F / 16.0F, -0.67F / 16.0F);
+                poseStack.mulPose(new org.joml.Quaternionf().rotationAxis(angle,
+                    new org.joml.Vector3f(1.0F, 0.3F, -0.4F).normalize()));
+                poseStack.translate(1.0F / 16.0F, -8.56F / 16.0F, 0.67F / 16.0F);
+            }
         }
 
         @Override
@@ -198,7 +207,7 @@ public final class ClientMobs {
             }
             // the Assassin texture is only two eyes: no shadow to give it away
             if (kind == MobKind.ASSASSIN) this.shadowRadius = 0.0F;
-            if (kind == MobKind.SKELETAL_WARRIOR || kind == MobKind.SKELETAL_LEADER
+            if (kind == MobKind.SKELETAL_WARRIOR
                     || kind == MobKind.CRYPT_GUARDIAN || kind == MobKind.REAPER || kind == MobKind.FEL_GUARD
                     || kind == MobKind.INFERNOS) {
                 addLayer(new ItemInHandLayer<>(this));
@@ -224,6 +233,7 @@ public final class ClientMobs {
             state.anim = mob.anim();
             state.swing = state.swingAnimation;
             state.headless = mob.headless();
+            state.flailing = state.headless && mob.isAggressive();
             state.extra = mob.extra();
             if (mob.kind == MobKind.JUGGERNAUT && state.extra == 1) state.hasRedOverlay = true;
             var viewer = net.minecraft.client.Minecraft.getInstance().player;

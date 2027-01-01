@@ -10,7 +10,6 @@ final class MobAnims {
             case TITAN -> titan(root, state);
             case DECAYING_GIANT -> giant(root, state);
             case SKELETAL_WARRIOR -> warrior(root, state);
-            case SKELETAL_LEADER -> leader(root, state);
             case HUNDIR -> hundir(root, state);
             case ICE_ELEMENTAL -> iceElemental(root, state);
             case CRYPT_GUARDIAN -> cryptGuardian(root, state);
@@ -208,20 +207,7 @@ final class MobAnims {
         }
     }
 
-    private static void leader(ModelPart root, MobState state) {
-        bubbles(root, state);
-        if (state.anim != Anim.KNIGHT) return;
-        float t = state.animTime;
-        ModelPart right = root.getChild("rightarm");
-        float p = ease(t, 0, 12) * (1.0F - ease(t, 72, 80));
-        // lift, tap one shoulder, lift, tap the other, then raise the sword high
-        float tap = ease(t, 18, 24) * (1.0F - ease(t, 28, 34)) + ease(t, 38, 44) * (1.0F - ease(t, 48, 54));
-        float high = ease(t, 56, 64);
-        float side = mix(0.1F, -0.55F, ease(t, 28, 38));
-        arm(right, mix(mix(-1.1F, -0.45F, tap), -2.2F, high), 0.0F, p);
-        right.yRot = side * (1.0F - high) * p;
-        root.getChild("head").xRot += 0.25F * p * (1.0F - high);
-    }
+    private static final float DANCE_END = 95.0F;
 
     private static void warrior(ModelPart root, MobState state) {
         ModelPart right = root.getChild("rightarm"), left = root.getChild("leftarm");
@@ -266,17 +252,43 @@ final class MobAnims {
             arm(left, -1.45F, 0.0F, 1.0F);
             right.yRot = -close;
             left.yRot = close;
-        } else if (state.anim == Anim.KNEEL) {
-            // on one knee, head bowed
-            float p = ease(t, 0, 10) * (1.0F - ease(t, 70, 80));
-            for (String name : new String[]{"head", "body", "rightarm", "leftarm", "rightleg", "leftleg"}) {
-                root.getChild(name).y += 5.0F * p;
-            }
-            arm(right, 0.0F, 0.0F, p);
-            arm(left, 0.0F, 0.0F, p);
-            arm(root.getChild("rightleg"), -0.95F, 0.0F, p);
-            arm(root.getChild("leftleg"), 0.95F, 0.0F, p);
-            head.xRot += 0.5F * p;
+            head.xRot += Mth.sin(t * Mth.PI / 8.0F) * 0.12F - 0.1F;
+        } else if (state.anim == Anim.DANCE) {
+            // one long sweep: arms open, head up and a step out, while the sword twirls
+            float p = ease(t, 0, 8) * (1.0F - ease(t, DANCE_END - 10, DANCE_END));
+            float wave = Math.abs(Mth.sin(t / 30.0F));
+            float sway = Mth.sin(t / 15.0F);
+            arm(right, -wave * Mth.HALF_PI, wave * 2.2F, p);
+            arm(left, -wave * Mth.HALF_PI, -Math.max(0.0F, sway) * Mth.HALF_PI, p);
+            head.xRot -= wave * 0.31F * p;
+            head.zRot = sway * 0.1F * p;
+            root.getChild("body").yRot = sway * 0.12F * p;
+            root.getChild("rightleg").xRot -= wave * 1.1F * p;
+            root.getChild("leftleg").zRot -= wave * 0.16F * p;
+        } else if (state.anim == Anim.CHEER) {
+            // both arms up, shaking, with two small hops
+            float p = ease(t, 0, 7) * (1.0F - ease(t, 32, 40));
+            float shake = Mth.sin(t) * 0.25F;
+            arm(right, -Mth.PI + 0.25F, 0.5F - shake, p);
+            arm(left, -Mth.PI + 0.25F, -0.5F + shake, p);
+            head.xRot -= 0.35F * p;
+            root.y -= Math.abs(Mth.sin(t * Mth.PI / 16.0F)) * 3.0F * p;
+        } else if (state.anim == Anim.BORED) {
+            // slumps and slowly shakes its head
+            float p = ease(t, 0, 12);
+            arm(right, 0.15F, 0.05F, p);
+            arm(left, 0.15F, -0.05F, p);
+            head.xRot += 0.4F * p;
+            head.yRot += Mth.sin(t * 0.25F) * 0.35F * p * (1.0F - ease(t, 45, 55));
+        } else if (state.flailing && state.anim == Anim.NONE) {
+            float a = state.ageInTicks * 0.5F;
+            right.xRot = Mth.sin(a) * 2.0F - 1.0F;
+            right.zRot = -Mth.cos(a) * 0.5F;
+            left.xRot = Mth.cos(a);
+            left.zRot = -Mth.sin(a) * 0.25F;
+            ModelPart body = root.getChild("body");
+            body.xRot = Mth.sin(a) / 4.5F;
+            body.zRot = -Mth.cos(a) / 5.0F;
         } else if (state.anim == Anim.FUME) {
             // trembles with rage, then swings at the winner's skull
             if (t < 24) {

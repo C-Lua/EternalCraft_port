@@ -331,16 +331,14 @@ final class BossAttacks {
             return;
         }
         if (target != null) {
-            mob.knighting = null;
+            // without its skull it runs around the player in a panic
+            if (mob.headless() && anim == Anim.NONE) flail(mob, target);
             if (mob.distanceTo(target) < 3.5F && mob.tickCount >= mob.spinReady) startSpin(mob, false);
             return;
         }
         switch (anim) {
             case Anim.NONE -> {
-                if (mob.knighting != null) {
-                    approachLeader(mob);
-                    return;
-                }
+                if (startDance(mob)) return;
                 socialize(mob);
                 if (mob.anim() == Anim.NONE) gather(mob);
             }
@@ -349,10 +347,12 @@ final class BossAttacks {
             case Anim.RPS -> rockPaperScissors(mob, t);
             case Anim.FUME -> fume(mob, t);
             case Anim.PANIC -> panic(mob, t);
-            case Anim.KNEEL -> {
-                face(mob, mob.buddy);
-                if (mob.buddy == null || !mob.buddy.isAlive() || mob.buddy.anim() != Anim.KNIGHT) endSocial(mob);
+            case Anim.DANCE -> dance(mob, t);
+            case Anim.CHEER -> {
+                if (t % 10 == 2) sound(mob, SoundEvents.SKELETON_STEP, 0.8F);
+                if (t >= CHEER_TICKS) endSocial(mob);
             }
+            case Anim.BORED -> bored(mob, t);
             case Anim.CLAP -> {
                 face(mob, mob.buddy);
                 if (t % 8 == 4) mob.playSound(SoundEvents.SKELETON_STEP, 1.2F, 1.6F);
@@ -369,40 +369,88 @@ final class BossAttacks {
     /** Internal cooldown between social moments, shared by the warriors around (6.7 s after one ends). */
     private static final int SOCIAL_COOLDOWN = 134;
 
-    /** The chosen warrior walks up to the leader, then kneels before it. */
-    private static void approachLeader(EternalMob mob) {
-        EternalMob lord = mob.knighting;
-        if (!lord.isAlive() || lord.getTarget() != null || lord.anim() != Anim.NONE || ++mob.knightWalk > 200) {
-            mob.knighting = null;
-            return;
-        }
-        lord.getNavigation().stop();
-        if (mob.distanceTo(lord) > 2.2F) {
-            if (mob.knightWalk % 10 == 1) mob.getNavigation().moveTo(lord, 1.0);
-            return;
-        }
-        mob.knighting = null;
-        mob.buddy = lord;
-        lord.buddy = mob;
+    private static final int DANCE_TICKS = 95, CHEER_TICKS = 40, BORED_TICKS = 55;
+
+    /** Now and then, with a player around to see it, a warrior shows off a dance with its sword. */
+    private static boolean startDance(EternalMob mob) {
+        if (mob.headless() || !idle(mob) || mob.tickCount < mob.danceReady || mob.getRandom().nextInt(1800) != 0
+                || mob.level().getNearestPlayer(mob, 40.0) == null) return false;
         mob.getNavigation().stop();
-        mob.setAnim(Anim.KNEEL);
-        lord.setAnim(Anim.KNIGHT);
+        mob.danceFailed = mob.getRandom().nextBoolean();
+        mob.danceReady = mob.tickCount + 600;
+        mob.buddy = null;
+        mob.setAnim(Anim.DANCE);
+        // the others that can see it stop to watch
+        for (EternalMob fan : warriors(mob, 15.0)) {
+            if (!idle(fan) || fan.headless() || !fan.hasLineOfSight(mob)) continue;
+            fan.danceReady = fan.tickCount + 600;
+            fan.buddy = mob;
+            fan.getNavigation().stop();
+            fan.setAnim(Anim.WATCH);
+        }
+        return true;
+    }
+
+    /** A good dance ends in cheers and applause; after a bad one the audience is bored, and one takes it badly. */
+    private static void dance(EternalMob mob, int t) {
+        mob.getNavigation().stop();
+        if (t % 12 == 0) sound(mob, SoundEvents.SKELETON_STEP, 0.6F);
+        if (t < DANCE_TICKS) return;
+        var fans = warriors(mob, 16.0);
+        fans.removeIf(fan -> fan.anim() != Anim.WATCH || fan.buddy != mob);
+        if (!mob.danceFailed) {
+            for (EternalMob fan : fans) fan.setAnim(Anim.CLAP);
+            mob.setAnim(Anim.CHEER);
+            startCooldown(mob);
+            return;
+        }
+        if (fans.isEmpty()) {
+            endSocial(mob);
+            return;
+        }
+        for (EternalMob fan : fans) fan.setAnim(Anim.BORED);
+        // the first one will walk up; the dancer waits, looking at it
+        fans.get(0).punisher = true;
+        mob.buddy = fans.get(0);
+        mob.setAnim(Anim.WATCH);
         startCooldown(mob);
     }
 
-    /** The knighting ceremony: a tap on each shoulder, then the sword is raised. */
-    static void leader(EternalMob mob) {
-        if (mob.anim() != Anim.KNIGHT) return;
-        int t = mob.animTicks;
-        EternalMob knight = mob.buddy;
-        if (mob.getTarget() != null || knight == null || !knight.isAlive() || t >= 80
-                || t > 2 && knight.anim() != Anim.KNEEL) {
-            mob.setAnim(Anim.NONE);
+    private static void bored(EternalMob mob, int t) {
+        EternalMob dancer = mob.buddy;
+        if (dancer == null || !dancer.isAlive() || t >= 160) {
+            endSocial(mob);
             return;
         }
-        face(mob, knight);
-        if (t == 24 || t == 44) sound(mob, SoundEvents.SKELETON_STEP, 0.8F);
-        if (t == 62) sound(mob, SoundEvents.PLAYER_LEVELUP, 1.2F);
+        if (t < BORED_TICKS) {
+            face(mob, dancer);
+            return;
+        }
+        if (!mob.punisher || dancer.anim() != Anim.WATCH || dancer.buddy != mob) {
+            endSocial(mob);
+            return;
+        }
+        if (mob.distanceTo(dancer) > 2.0F) {
+            if (t % 10 == 5) mob.getNavigation().moveTo(dancer, 1.0);
+            return;
+        }
+        // a short spin at the failed dancer
+        face(mob, dancer);
+        mob.punisher = false;
+        startSpin(mob, true);
+        mob.punishing = dancer;
+        mob.setExtra(40);
+        mob.spinTicks = 40;
+    }
+
+    /** Headless: erratic runs to spots around the target. */
+    private static void flail(EternalMob mob, LivingEntity target) {
+        var random = mob.getRandom();
+        if (mob.flailSpot == null || mob.tickCount % 15 == 0 || mob.distanceToSqr(mob.flailSpot) < 1.0) {
+            mob.flailSpot = target.position().add(random.nextDouble() * 6.0 - 3.0, 0, random.nextDouble() * 6.0 - 3.0);
+        }
+        mob.getNavigation().stop();
+        mob.getMoveControl().setWantedPosition(mob.flailSpot.x, mob.flailSpot.y, mob.flailSpot.z, 1.2);
     }
 
     private static void startSpin(EternalMob mob, boolean show) {
@@ -414,6 +462,20 @@ final class BossAttacks {
 
     private static void spin(ServerLevel level, EternalMob mob, LivingEntity target, int t) {
         if (t % 5 == 0) sound(mob, SoundEvents.FIRE_EXTINGUISH, 0.7F);
+        if (mob.punishing != null) {
+            mob.getNavigation().stop();
+            EternalMob victim = mob.punishing;
+            if (t == 20 && victim.isAlive() && !victim.headless() && mob.distanceTo(victim) < 3.0F
+                    && mob.getRandom().nextInt(3) == 0) behead(victim);
+            if (t >= mob.spinTicks) endSocial(mob);
+            return;
+        }
+        // the combat spin may take the skull off a companion caught in it
+        if (!mob.showSpin && t >= 40 && t < mob.spinTicks - 10 && t % 10 == 0) {
+            for (EternalMob near : warriors(mob, 1.6)) {
+                if (!near.headless() && mob.getRandom().nextInt(9) == 0) near.loseHead();
+            }
+        }
         if (mob.showSpin) {
             mob.getNavigation().stop();
         } else if (t >= 20 && t < mob.spinTicks - 10) { // harmless while starting and braking
@@ -451,21 +513,14 @@ final class BossAttacks {
         return mob.anim() == Anim.NONE && mob.getTarget() == null && mob.tickCount >= mob.socialReady;
     }
 
-    /** Idle warriors tend to walk after their leader, or back to each other when there is none. */
+    /** Idle warriors tend to walk back to each other. */
     private static void gather(EternalMob mob) {
         if (mob.tickCount % 20 != 0 || mob.getRandom().nextInt(4) == 0) return;
-        var near = mob.level().getEntitiesOfClass(EternalMob.class, mob.getBoundingBox().inflate(32.0),
-            m -> m != mob && m.isAlive() && (m.kind == MobKind.SKELETAL_LEADER || m.kind == MobKind.SKELETAL_WARRIOR));
         EternalMob goal = null;
-        for (EternalMob other : near) {
-            boolean better = goal == null
-                || other.kind == MobKind.SKELETAL_LEADER && goal.kind != MobKind.SKELETAL_LEADER
-                || other.kind == goal.kind && mob.distanceToSqr(other) < mob.distanceToSqr(goal);
-            if (better) goal = other;
+        for (EternalMob other : warriors(mob, 32.0)) {
+            if (goal == null || mob.distanceToSqr(other) < mob.distanceToSqr(goal)) goal = other;
         }
-        if (goal != null && mob.distanceTo(goal) > (goal.kind == MobKind.SKELETAL_LEADER ? 5.0F : 4.0F)) {
-            mob.getNavigation().moveTo(goal, 1.0);
-        }
+        if (goal != null && mob.distanceTo(goal) > 4.0F) mob.getNavigation().moveTo(goal, 1.0);
     }
 
     private static void startCooldown(EternalMob mob) {
@@ -477,20 +532,6 @@ final class BossAttacks {
         var random = mob.getRandom();
         if (!idle(mob) || mob.tickCount % 10 != 0) return;
 
-        // rarely, the leader knights a warrior: one chance in four, once a minute at most
-        var leaders = mob.level().getEntitiesOfClass(EternalMob.class, mob.getBoundingBox().inflate(8.0),
-            m -> m.kind == MobKind.SKELETAL_LEADER && m.isAlive() && m.getTarget() == null
-                && m.anim() == Anim.NONE && m.tickCount >= m.knightReady);
-        if (!leaders.isEmpty()) {
-            EternalMob lord = leaders.get(0);
-            lord.knightReady = lord.tickCount + 1200;
-            if (random.nextInt(4) == 0) {
-                mob.knighting = lord;
-                mob.knightWalk = 0;
-                return;
-            }
-        }
-
         var friends = new java.util.ArrayList<>(warriors(mob, 3.5));
         friends.removeIf(m -> !idle(m));
         if (friends.isEmpty()) return;
@@ -498,21 +539,23 @@ final class BossAttacks {
         startCooldown(mob);
         mob.buddy = other;
         other.buddy = mob;
-        int roll = random.nextInt(20);
-        if (roll < 2 && !mob.headless()) {
-            // rare: one does the "67" and the other one hates it
+        if (random.nextInt(1000) == 0 && !mob.headless()) {
+            // 0.1% chance: one does the "67" and the other one hates it
             mob.setAnim(Anim.SIXSEVEN);
             mob.setCustomName(net.minecraft.network.chat.Component.literal("67"));
             mob.setCustomNameVisible(true);
             other.setAnim(Anim.ANGRY);
-        } else if (roll < 8) {
+            return;
+        }
+        int roll = random.nextInt(18);
+        if (roll < 6) {
             int first = random.nextInt(3);
             int second = (first + 1 + random.nextInt(2)) % 3; // never a draw
             mob.setExtra(first + 1);
             other.setExtra(second + 1);
             mob.setAnim(Anim.RPS);
             other.setAnim(Anim.RPS);
-        } else if (roll < 12) {
+        } else if (roll < 10) {
             // spin show: the others watch and clap at the end
             startSpin(mob, true);
             for (EternalMob fan : friends) {
@@ -533,6 +576,8 @@ final class BossAttacks {
             mob.setCustomNameVisible(false);
         }
         mob.showSpin = false;
+        mob.punisher = false;
+        mob.punishing = null;
         if (mob.anim() != Anim.NONE) startCooldown(mob);
         mob.setAnim(Anim.NONE);
     }

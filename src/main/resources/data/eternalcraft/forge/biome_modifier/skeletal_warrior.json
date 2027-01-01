@@ -3,11 +3,11 @@
   "biomes": "#minecraft:is_overworld",
   "spawners": [
     {
-      "type": "eternalcraft:skeletal_leader",
+      "type": "eternalcraft:skeletal_warrior",
       "count": {
         "type": "minecraft:uniform",
-        "min_inclusive": 1,
-        "max_inclusive": 1
+        "min_inclusive": 3,
+        "max_inclusive": 4
       },
       "weight": 60
     }

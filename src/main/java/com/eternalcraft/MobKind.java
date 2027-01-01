@@ -10,7 +10,6 @@ public enum MobKind {
     NETHER_HOUND("nether_hound", 80, 25, 0.346F, 3.0F, new String[]{"wolfhead", "body", "mane", "leg1", "leg2", "leg3", "leg4", "tail", "nose"}),
     ICE_ELEMENTAL("ice_elemental", 30, 10, 0.31F, 1.0F, new String[]{"rightshoulder", "rightarm", "rightwristlet", "leftshoulder", "leftarm", "leftwristlet", "rightspike", "leftspike", "head", "body", "body2", "body3"}),
     SKELETAL_WARRIOR("skeletal_warrior", 22, 2, 0.3F, 1.0F, new String[]{"head", "body", "rightarm", "leftarm", "rightleg", "leftleg"}),
-    SKELETAL_LEADER("skeletal_leader", 60, 12, 0.22F, 1.35F, new String[]{"head", "body", "rightarm", "leftarm", "rightleg", "leftleg"}),
     CRYPT_GUARDIAN("crypt_guardian", 50, 13, 0.25F, 2.0F, new String[]{"head", "body", "rightarm", "leftarm", "rightleg", "leftleg"}),
     TITAN("titan", 600, 10, 0.28F, 2.0F, new String[]{"head", "body", "rightarm", "leftarm", "rightleg", "leftleg", "leftarmspike", "leftarmspike2", "leftarmspike3", "rightarmspike", "rightarmspike2", "rightarmspike3"}),
     NIGHTMARE("nightmare", 430, 10, 0.33F, 1.0F, new String[]{"head", "body", "rightarm", "leftarm", "body2", "body3", "rightarmweapon1", "rightarmweapon2", "leftarmweapon1", "leftarmweapon2"}),
@@ -38,7 +37,6 @@ public enum MobKind {
             case SKELETAL_WARRIOR, NIGHTMARE_GHOST -> 8;
             case WRAITH, FEL_GUARD -> 10;
             case ICE_ELEMENTAL -> 13;
-            case SKELETAL_LEADER -> 14;
             case CRYPT_GUARDIAN -> 16;
             case JUGGERNAUT -> 17;
             case REAPER, DECAYING_GIANT -> 18;

@@ -302,7 +302,5 @@
   "advancement.eternalcraft.kill_nightmare_ghost": "Real Nightmare !",
   "advancement.eternalcraft.kill_nightmare_ghost.desc": "Make the nightmare ghost vanish",
   "advancement.eternalcraft.haunted": "Haunted !",
-  "advancement.eternalcraft.haunted.desc": "Be haunted by the ghost",
-  "entity.eternalcraft.skeletal_leader": "Skeletal Leader",
-  "item.eternalcraft.skeletal_leader_spawn_egg": "Skeletal Leader Spawn Egg"
+  "advancement.eternalcraft.haunted.desc": "Be haunted by the ghost"
 }

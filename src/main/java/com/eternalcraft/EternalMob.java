@@ -78,9 +78,14 @@ public class EternalMob extends Monster {
     EternalMob buddy;
     /** When this warrior may socialize again. */
     int socialReady;
-    /** Leader: when it may knight again. Warrior: the leader it is walking to, and for how long. */
-    int knightReady, knightWalk;
-    EternalMob knighting;
+    /** Warrior dance: when it may dance again, and whether the current one goes wrong. */
+    int danceReady;
+    boolean danceFailed;
+    /** The bored warrior that will walk up to the dancer, and the one it is spinning at. */
+    boolean punisher;
+    EternalMob punishing;
+    /** Where the headless warrior is running to. */
+    net.minecraft.world.phys.Vec3 flailSpot;
     /** True while the spin is only a show for friends (no damage). */
     boolean showSpin;
     /** Center of the headless run. */
@@ -176,7 +181,7 @@ public class EternalMob extends Monster {
         return Monster.createMonsterAttributes()
             .add(Attributes.MAX_HEALTH, Math.min(kind.health, 1024))
             .add(Attributes.FOLLOW_RANGE, kind.isBoss()
-                || kind == MobKind.SKELETAL_WARRIOR || kind == MobKind.SKELETAL_LEADER ? 40.0 : 16.0)
+                || kind == MobKind.SKELETAL_WARRIOR ? 40.0 : 16.0)
             .add(Attributes.ATTACK_DAMAGE, kind == MobKind.NIGHTMARE_GHOST ? 0.5 : kind.damage)
             .add(Attributes.MOVEMENT_SPEED, kind.speed)
             .build();
@@ -230,13 +235,12 @@ public class EternalMob extends Monster {
         if (tickCount == 1 && (kind == MobKind.DECAYING_GIANT || kind == MobKind.ICE_ELEMENTAL)) {
             getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(kind.damage);
         }
-        if (tickCount == 1 && getPersistentData().getBooleanOr("ec_headless", false)) entityData.set(HEADLESS, 1);
-        if (skeleton() && level() instanceof ServerLevel server && getPersistentData().getBooleanOr("ec_pack", false)) {
-            spawnPack(server);
+        if (tickCount == 1 && getPersistentData().getBooleanOr("ec_headless", false)) {
+            entityData.set(HEADLESS, 1);
+            getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(1.0);
         }
-        if (tickCount == 1 && kind == MobKind.SKELETAL_LEADER) {
-            // the sword is for looks: its bonus is removed so the leader keeps its own damage
-            equip(net.minecraft.world.entity.EquipmentSlot.MAINHAND, cryptGear("crypt_sword"));
+        if (skeleton() && level() instanceof ServerLevel server && getPersistentData().contains("ec_company")) {
+            bringCompany(server);
         }
         if (tickCount == 1 && kind == MobKind.FEL_GUARD) {
             equip(net.minecraft.world.entity.EquipmentSlot.MAINHAND, cryptGear("fatality"));
@@ -311,7 +315,6 @@ public class EternalMob extends Monster {
         if (kind == MobKind.DECAYING_GIANT) BossAttacks.giant(this, target);
         if (kind == MobKind.NETHER_HOUND) BossAttacks.hound(this, target);
         if (kind == MobKind.SKELETAL_WARRIOR) BossAttacks.warrior(this, target);
-        if (kind == MobKind.SKELETAL_LEADER) BossAttacks.leader(this);
         if (kind == MobKind.NIGHTMARE_GHOST) {
             // glows for 5 s every minute
             if (tickCount % 1200 == 0) addEffect(new net.minecraft.world.effect.MobEffectInstance(
@@ -333,7 +336,7 @@ public class EternalMob extends Monster {
         }
     }
 
-    /** Skeletal Warriors and Leaders catch fire under the open sky by day. */
+    /** Skeletal Warriors catch fire under the open sky by day. */
     private void sunburn() {
         if (tickCount % 20 == 0 && level() instanceof ServerLevel server && server.getSkyDarken() < 4
                 && server.dimension() == Level.OVERWORLD && !isInWaterOrRain()
@@ -391,6 +394,8 @@ public class EternalMob extends Monster {
     void loseHead() {
         entityData.set(HEADLESS, 1);
         getPersistentData().putBoolean("ec_headless", true);
+        // as in the original, nothing knocks it back any more
+        getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(1.0);
         burstSkull();
     }
 
@@ -406,47 +411,34 @@ public class EternalMob extends Monster {
     }
 
     boolean skeleton() {
-        return kind == MobKind.SKELETAL_WARRIOR || kind == MobKind.SKELETAL_LEADER;
+        return kind == MobKind.SKELETAL_WARRIOR;
     }
 
-    /** A leader born in the world brings its pack on its first tick. */
+    /** Warriors come in company: a spawn egg brings two, and a wild one underground may bring a ghost. */
     @Override
     public net.minecraft.world.entity.SpawnGroupData finalizeSpawn(net.minecraft.world.level.ServerLevelAccessor world,
             net.minecraft.world.DifficultyInstance difficulty, net.minecraft.world.entity.EntitySpawnReason reason,
             net.minecraft.world.entity.SpawnGroupData group) {
-        if (kind == MobKind.SKELETAL_LEADER && (reason == net.minecraft.world.entity.EntitySpawnReason.NATURAL
-                || reason == net.minecraft.world.entity.EntitySpawnReason.CHUNK_GENERATION)) {
-            getPersistentData().putBoolean("ec_pack", true);
+        if (kind == MobKind.SKELETAL_WARRIOR && (reason == net.minecraft.world.entity.EntitySpawnReason.NATURAL
+                || reason == net.minecraft.world.entity.EntitySpawnReason.CHUNK_GENERATION
+                || reason == net.minecraft.world.entity.EntitySpawnReason.SPAWN_ITEM_USE)) {
+            getPersistentData().putString("ec_company",
+                reason == net.minecraft.world.entity.EntitySpawnReason.SPAWN_ITEM_USE ? "partner" : "wild");
         }
         return super.finalizeSpawn(world, difficulty, reason, group);
     }
 
-    private void spawnPack(ServerLevel server) {
-        getPersistentData().putBoolean("ec_pack", false);
-        int count = 3 + random.nextInt(2);
-        boolean cave = !server.canSeeSky(blockPosition());
-        for (int i = 0; i < count; i++) {
-            var spot = packSpot(server, cave);
+    private void bringCompany(ServerLevel server) {
+        String company = getPersistentData().getStringOr("ec_company", "");
+        getPersistentData().remove("ec_company");
+        if (company.equals("partner")) {
             ModMobs.TYPES.get(MobKind.SKELETAL_WARRIOR).get()
-                .spawn(server, spot, net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED);
-        }
-        // underground, the pack sometimes brings a Nightmare Ghost
-        if (cave && random.nextInt(100) < 30) {
+                .spawn(server, blockPosition().east(), net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED);
+        } else if (!server.canSeeSky(blockPosition()) && random.nextInt(100) < 9) {
+            // about three in ten underground groups bring a Nightmare Ghost
             ModMobs.TYPES.get(MobKind.NIGHTMARE_GHOST).get()
-                .spawn(server, packSpot(server, true), net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED);
+                .spawn(server, blockPosition(), net.minecraft.world.entity.EntitySpawnReason.MOB_SUMMONED);
         }
-    }
-
-    /** A spot next to the leader: on the surface, or on the floor of its cave. */
-    private net.minecraft.core.BlockPos packSpot(ServerLevel server, boolean cave) {
-        var near = blockPosition().offset(random.nextInt(7) - 3, 0, random.nextInt(7) - 3);
-        if (!cave) return server.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, near);
-        for (int y = 2; y >= -3; y--) {
-            var pos = near.above(y);
-            if (server.getBlockState(pos.below()).isSolidRender() && server.getBlockState(pos).isAir()
-                    && server.getBlockState(pos.above()).isAir()) return pos;
-        }
-        return blockPosition();
     }
 
     boolean summoned() {
@@ -661,6 +653,12 @@ public class EternalMob extends Monster {
             if (amount <= 0.0F) return false;
         }
         boolean hurt = super.hurtServer(level, source, amount * kind.damageFactor());
+        // a blow from level ground or above may take the skull off a weakened warrior
+        if (hurt && kind == MobKind.SKELETAL_WARRIOR && isAlive() && !headless()
+                && source.getEntity() instanceof LivingEntity attacker && attacker.getY() >= getY()
+                && getHealth() < getMaxHealth() / 1.6F && random.nextInt(5) == 0) {
+            loseHead();
+        }
         // hitting one skeleton sets every skeleton nearby on the attacker
         if (hurt && skeleton() && source.getEntity() instanceof Player player && !player.isCreative()) {
             for (EternalMob other : level.getEntitiesOfClass(EternalMob.class, getBoundingBox().inflate(48.0),
@@ -726,10 +724,6 @@ public class EternalMob extends Monster {
                 int bones = random.nextInt(3);
                 if (bones > 0) spawnAtLocation(level, new ItemStack(net.minecraft.world.item.Items.BONE, bones));
                 if (random.nextInt(100) < 15) spawnAtLocation(level, new ItemStack(net.minecraft.world.item.Items.IRON_SWORD));
-            }
-            case SKELETAL_LEADER -> {
-                rare(level, "crypt_sword", 20); // 5%
-                spawnAtLocation(level, new ItemStack(net.minecraft.world.item.Items.BONE, 2 + random.nextInt(2)));
             }
             default -> { }
         }

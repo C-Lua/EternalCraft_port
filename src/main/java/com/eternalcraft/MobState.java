@@ -12,6 +12,8 @@ final class MobState extends ArmedEntityRenderState {
     int prevAnim;
     float prevAnimTime;
     boolean headless;
+    /** Headless and after someone: the arms flail. */
+    boolean flailing;
     /** Spin length in ticks, or the rock/paper/scissors choice (1 to 3). */
     int extra;
     /** Turns the speech bubble toward the viewer. */
