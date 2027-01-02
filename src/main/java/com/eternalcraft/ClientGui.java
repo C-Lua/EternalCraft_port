@@ -63,6 +63,7 @@ public final class ClientGui {
         ScreenEvent.Render.Pre.BUS.addListener(ClientGui::inventoryUpdate);
         ScreenEvent.BackgroundRendered.BUS.addListener(ClientGui::inventoryPanel);
         ItemTooltipEvent.BUS.addListener(ClientGui::tooltip);
+        PotentialTooltip.register();
     }
 
     private static void keys(RegisterKeyMappingsEvent event) {
@@ -294,8 +295,8 @@ public final class ClientGui {
         row(graphics, x, y + 46, 177, 37, (int) Math.ceil(player.getHealth()) + "/" + (int) player.getMaxHealth());
         row(graphics, x, y + 64, 178, 66, "+" + number(stats.mining()));
         row(graphics, x, y + 82, 178, 95, Integer.toString(player.getArmorValue()));
-        graphics.text(mc.font, "Potential: " + CombatPotential.of(stats.damage(), player.getMaxHealth(),
-            player.getArmorValue()), x + 5, y + 104, 0xFFFFAA00);
+        row(graphics, x, y + 100, 178, 123, Integer.toString(CombatPotential.of(stats.damage(), player.getMaxHealth(),
+            player.getArmorValue())));
     }
 
     private static void row(GuiGraphicsExtractor graphics, int x, int y, int u, int v, String text) {
