@@ -40,11 +40,11 @@ final class PotentialTooltip implements ClientTooltipComponent {
             int value = Integer.parseInt(line.substring(PREFIX.length()));
             var player = Minecraft.getInstance().player;
             String name = Extras.idOf(event.getItemStack());
-            // these two swords grow with the player, with the formulas of the original
+            // these two swords get extra attack from the player while held (Extras): add it
             if (player != null && name.equals("colossus_sword")) {
-                value = Math.min(21, 1 + (int) player.getMaxHealth() / 3) * 3;
+                value += (int) (Math.max(0, player.getMaxHealth() - 25) * 3);
             }
-            if (name.equals("occult_sword") && Net.latest != null) value = Math.min(15, Net.latest.level() / 2) * 3;
+            if (name.equals("occult_sword") && Net.latest != null) value += Math.min(7, Net.latest.level() / 5) * 3;
             elements.set(i, Either.right(new Line(value)));
         }
     }
