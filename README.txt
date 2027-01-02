@@ -13,6 +13,11 @@ In game
 - Runes only work inside the 3 rune slots.
 - Commands: /ec  /ec shop  /ec runes  /ec resetmasteries  /ec add damage|health|mining
 
+v92
+- Combat Potential, as in the original: shown on weapons, armor and the inventory panel.
+- Common mobs get a level (1 to 50) from the nearest player's Combat Potential. Bosses are unchanged.
+- Mods screen > EternalCraft > Config: volume and mute of the boss songs.
+
 v91
 - Story messages on the first kill: Colossus (chat), Nightmare and Infernos (above the XP bar).
 - No haunting near the Nightmare boss.

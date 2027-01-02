@@ -92,6 +92,9 @@ final class ItemInfo {
             return;
         }
         toolAttributes(stack, name, out);
+        boolean digger = name.endsWith("_pickaxe") || name.endsWith("_axe") || name.endsWith("_shovel");
+        int potential = digger ? 0 : CombatPotential.of(stack);
+        if (potential > 0) out.accept("Combat Potential: " + potential, GOLD);
         String ability = ITEMS.get(name);
         if (ability != null) out.accept(ability, YELLOW);
         SETS.forEach((set, bonus) -> {

@@ -107,7 +107,7 @@ final class Progression {
     private static void hardKill(ServerPlayer p, MobKind kind) {
         if (p.level().getDifficulty() != net.minecraft.world.Difficulty.HARD) return;
         double damage = p.getAttributeValue(Attributes.ATTACK_DAMAGE);
-        double potential = 3 * damage + 2 * (p.getMaxHealth() - 20) + 4 * p.getArmorValue();
+        int potential = CombatPotential.of(p);
         boolean done = switch (kind) {
             case TITAN -> potential <= 110;
             case NIGHTMARE -> potential <= 150;
