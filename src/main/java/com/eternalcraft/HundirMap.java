@@ -10,7 +10,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.MapItem;
@@ -36,24 +35,14 @@ final class HundirMap {
     private static final int CURSE_COOLDOWN = 600; // 30 s
     private static final float CURSE_DAMAGE = 2.0F; // one heart
 
-    /** Adds the map to the Infernos loot; none of it burns in the fire and lava of his arena. */
+    /** Adds the map to the Infernos loot. His gear is already fireproof when it falls. */
     static void onDrops(LivingDropsEvent event) {
         if (!(event.getEntity() instanceof EternalMob boss) || boss.kind != MobKind.INFERNOS
                 || !(boss.level() instanceof ServerLevel level) || event.getDrops().isEmpty()) return;
-        event.getDrops().forEach(HundirMap::fireproof);
-        // the blank rune is spawned before the loot is collected, so it is not in the list
-        level.getEntitiesOfClass(ItemEntity.class, boss.getBoundingBox().inflate(2.0), item -> item.tickCount == 0)
-            .forEach(HundirMap::fireproof);
+        event.getDrops().forEach(drop -> fireproofGear(drop.getItem()));
         var killer = event.getSource().getEntity() instanceof ServerPlayer player ? player
             : level.getNearestPlayer(boss, 64.0) instanceof ServerPlayer near ? near : null;
-        var map = boss.spawnAtLocation(level, create(killer));
-        if (map != null) fireproof(map);
-    }
-
-    private static void fireproof(ItemEntity drop) {
-        ItemStack stack = drop.getItem().copy();
-        fireproof(stack);
-        drop.setItem(stack);
+        boss.spawnAtLocation(level, create(killer));
     }
 
     /** Gives the stack the fire resistance of netherite, for good. */
