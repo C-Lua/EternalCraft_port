@@ -54,6 +54,8 @@ final class Scaling {
             bonus = mobLevel - 1;
             double base = mob.getMaxHealth();
             factor = mobLevel > 1 ? Math.ceil(base * (1.0 + 0.04 * mobLevel) + mobLevel - 1) / base : 1.0;
+            // and hostile mobs hit harder in melee: +1 damage every 4 levels
+            if (mob instanceof Enemy) data.putInt("ec_mob_damage", mobLevel / 4);
         }
         double toughness = factor;
         // mod bosses keep their health (their attacks depend on it) and take less damage instead
@@ -79,6 +81,11 @@ final class Scaling {
     }
 
     static void onHurt(LivingHurtEvent event) {
+        // melee only: the mob is both the cause and what touched the victim
+        if (event.getSource().getDirectEntity() instanceof Mob attacker && event.getSource().getEntity() == attacker
+                && event.getAmount() > 0.0F) {
+            event.setAmount(event.getAmount() + attacker.getPersistentData().getIntOr("ec_mob_damage", 0));
+        }
         if (event.getEntity() instanceof Mob mob
                 && !event.getSource().is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) {
             float toughness = toughness(mob);
