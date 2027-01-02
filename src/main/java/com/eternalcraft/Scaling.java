@@ -14,10 +14,10 @@ import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.registries.ForgeRegistries;
 
-/** Health scaling of every hostile and neutral mob with the nearest player's level. */
+/** Health of hostile and neutral mobs: by the player's Combat Potential; bosses by the player's level. */
 final class Scaling {
-    /** Extra health per bonus level (1 bonus level = 2 player levels). */
-    private static final double PER_LEVEL = 0.08, PER_LEVEL_BOSS = 0.04;
+    /** Extra health of bosses per bonus level (1 bonus level = 2 player levels). */
+    private static final double PER_LEVEL_BOSS = 0.04;
     /** Neutral mobs that do not implement NeutralMob. */
     private static final Set<String> OTHER_NEUTRAL =
         Set.of("llama", "trader_llama", "goat", "panda", "dolphin", "pufferfish");
@@ -47,7 +47,16 @@ final class Scaling {
         int bonus = player.getPersistentData().getIntOr("ec_level", 0) / 2;
         boolean modBoss = mob instanceof EternalMob eternal && eternal.kind.isBoss();
         boolean boss = modBoss || mob.getMaxHealth() >= 200.0F;
-        double factor = 1.0 + (boss ? PER_LEVEL_BOSS : PER_LEVEL) * bonus;
+        double factor = 1.0 + PER_LEVEL_BOSS * bonus;
+        if (!boss) {
+            // as in the original: a level from the Combat Potential, health x (1 + 4% per level) + level - 1
+            int mobLevel = CombatPotential.mobLevel(player, mob.getRandom());
+            bonus = mobLevel - 1;
+            double base = mob.getMaxHealth();
+            factor = mobLevel > 1 ? Math.ceil(base * (1.0 + 0.04 * mobLevel) + mobLevel - 1) / base : 1.0;
+            // and hostile mobs hit harder in melee: +1 damage every 4 levels
+            if (mob instanceof Enemy) data.putInt("ec_mob_damage", mobLevel / 4);
+        }
         double toughness = factor;
         // mod bosses keep their health (their attacks depend on it) and take less damage instead
         if (!modBoss && factor > 1.0) {
@@ -72,6 +81,11 @@ final class Scaling {
     }
 
     static void onHurt(LivingHurtEvent event) {
+        // melee only: the mob is both the cause and what touched the victim
+        if (event.getSource().getDirectEntity() instanceof Mob attacker && event.getSource().getEntity() == attacker
+                && event.getAmount() > 0.0F) {
+            event.setAmount(event.getAmount() + attacker.getPersistentData().getIntOr("ec_mob_damage", 0));
+        }
         if (event.getEntity() instanceof Mob mob
                 && !event.getSource().is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) {
             float toughness = toughness(mob);

@@ -142,6 +142,7 @@ public final class EternalCraft {
         if (net.minecraftforge.fml.loading.FMLEnvironment.dist == net.minecraftforge.api.distmarker.Dist.CLIENT) {
             ClientMobs.register(bus);
             ClientGui.register(bus);
+            ClientMusic.register(context);
         }
         net.minecraftforge.event.entity.EntityAttributeCreationEvent.BUS.addListener(ModMobs::attributes);
         net.minecraftforge.event.entity.SpawnPlacementRegisterEvent.BUS.addListener(ModMobs::placements);

@@ -125,14 +125,15 @@ public class EternalMob extends Monster {
         return value > 0 ? value : kind.mobLevel();
     }
 
-    /** Every mod mob gains 1 level per 2 levels of the nearest player; health is handled by Scaling. */
+    /** Bosses gain 1 level per 2 player levels, the other mobs follow the Combat Potential (Scaling). */
     void applyLevel() {
         var data = getPersistentData();
         int value = data.getIntOr("ec_mob_level", 0);
         if (value == 0) {
             int bonus = Scaling.apply(this, level());
             if (data.getBooleanOr("ec_scaled", false)) {
-                value = kind.mobLevel() + bonus;
+                // bosses and summons keep their own level; the others show the level rolled for them
+                value = kind.isBoss() || summoned() ? kind.mobLevel() + bonus : 1 + bonus;
                 data.putInt("ec_mob_level", value);
             }
         }

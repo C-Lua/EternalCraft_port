@@ -36,7 +36,7 @@ public final class ClientGui {
     private static final Identifier XP_BACK = id("textures/gui/xp_bar_background.png");
     private static final Identifier BEAM_GUI = id("textures/gui/original_gui.png");
     private static final Identifier XP_FILL = id("textures/gui/xp_bar_progress.png");
-    private static final int PANEL_WIDTH = 92, PANEL_HEIGHT = 126;
+    private static final int PANEL_WIDTH = 92, PANEL_HEIGHT = 138;
 
     private static final KeyMapping TOGGLE_XP = new KeyMapping("key.eternalcraft.toggle_xp",
         InputConstants.Type.KEYBOARD, InputConstants.KEY_G, KeyMapping.Category.register(id("main")));
@@ -294,6 +294,8 @@ public final class ClientGui {
         row(graphics, x, y + 46, 177, 37, (int) Math.ceil(player.getHealth()) + "/" + (int) player.getMaxHealth());
         row(graphics, x, y + 64, 178, 66, "+" + number(stats.mining()));
         row(graphics, x, y + 82, 178, 95, Integer.toString(player.getArmorValue()));
+        graphics.text(mc.font, "Potential: " + CombatPotential.of(stats.damage(), player.getMaxHealth(),
+            player.getArmorValue()), x + 5, y + 104, 0xFFFFAA00);
     }
 
     private static void row(GuiGraphicsExtractor graphics, int x, int y, int u, int v, String text) {
