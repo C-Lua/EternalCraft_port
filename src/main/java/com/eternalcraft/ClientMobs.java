@@ -161,8 +161,8 @@ public final class ClientMobs {
                 float turns = Math.min(1.0F, state.animTime / 95.0F);
                 float angle = turns * turns * (3.0F - 2.0F * turns) * 10.0F * Mth.TWO_PI;
                 poseStack.translate(-1.0F / 16.0F, 8.56F / 16.0F, -0.67F / 16.0F);
-                poseStack.mulPose(new org.joml.Quaternionf().rotationAxis(angle,
-                    new org.joml.Vector3f(1.0F, 0.3F, -0.4F).normalize()));
+                poseStack.mulPose(new org.joml.Matrix4f().rotation(new org.joml.Quaternionf().rotationAxis(angle,
+                    new org.joml.Vector3f(1.0F, 0.3F, -0.4F).normalize())));
                 poseStack.translate(1.0F / 16.0F, -8.56F / 16.0F, 0.67F / 16.0F);
             }
         }

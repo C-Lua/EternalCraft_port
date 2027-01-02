@@ -169,5 +169,6 @@ public final class EternalCraft {
         net.minecraftforge.event.TickEvent.PlayerTickEvent.Post.BUS.addListener(HundirMap::onTick);
         net.minecraftforge.event.entity.player.PlayerInteractEvent.RightClickItem.BUS.addListener(HundirMap::onUse);
         net.minecraftforge.event.entity.living.LivingDropsEvent.BUS.addListener(HundirMap::onDrops);
+        net.minecraftforge.event.entity.player.EntityItemPickupEvent.BUS.addListener(HundirMap::onPickup);
     }
 }

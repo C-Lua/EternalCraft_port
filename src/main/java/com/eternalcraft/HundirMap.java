@@ -23,6 +23,7 @@ import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
 import net.minecraftforge.common.Tags;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
+import net.minecraftforge.event.entity.player.EntityItemPickupEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 
 /**
@@ -31,6 +32,7 @@ import net.minecraftforge.event.entity.player.PlayerInteractEvent;
  */
 final class HundirMap {
     private static final String TAG = "ec_hundir_map";
+    private static final String FIREPROOF = "ec_fireproof_drop";
     private static final int CURSE_ORANGE = 0xFF8C1A;
     private static final int CURSE_COOLDOWN = 600; // 30 s
     private static final float CURSE_DAMAGE = 2.0F; // one heart
@@ -39,14 +41,33 @@ final class HundirMap {
     static void onDrops(LivingDropsEvent event) {
         if (!(event.getEntity() instanceof EternalMob boss) || boss.kind != MobKind.INFERNOS
                 || !(boss.level() instanceof ServerLevel level) || event.getDrops().isEmpty()) return;
-        event.getDrops().forEach(drop -> drop.setInvulnerable(true));
+        event.getDrops().forEach(HundirMap::fireproof);
         // the blank rune is spawned before the loot is collected, so it is not in the list
         level.getEntitiesOfClass(ItemEntity.class, boss.getBoundingBox().inflate(2.0), item -> item.tickCount == 0)
-            .forEach(item -> item.setInvulnerable(true));
+            .forEach(HundirMap::fireproof);
         var killer = event.getSource().getEntity() instanceof ServerPlayer player ? player
             : level.getNearestPlayer(boss, 64.0) instanceof ServerPlayer near ? near : null;
         var map = boss.spawnAtLocation(level, create(killer));
-        if (map != null) map.setInvulnerable(true);
+        if (map != null) fireproof(map);
+    }
+
+    /** Gives the dropped stack the fire resistance of netherite, marked so that it is removed on pickup. */
+    private static void fireproof(ItemEntity drop) {
+        ItemStack stack = drop.getItem().copy();
+        if (stack.has(DataComponents.DAMAGE_RESISTANT)) return;
+        stack.set(DataComponents.DAMAGE_RESISTANT,
+            new ItemStack(Items.NETHERITE_INGOT).get(DataComponents.DAMAGE_RESISTANT));
+        CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> tag.putBoolean(FIREPROOF, true));
+        drop.setItem(stack);
+    }
+
+    /** Back to a normal item before it enters the inventory, so that it still stacks with the others. */
+    static void onPickup(EntityItemPickupEvent event) {
+        ItemStack stack = event.getItem().getItem();
+        var data = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
+        if (!data.getBooleanOr(FIREPROOF, false)) return;
+        stack.remove(DataComponents.DAMAGE_RESISTANT);
+        CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> tag.remove(FIREPROOF));
     }
 
     private static ItemStack create(ServerPlayer owner) {
