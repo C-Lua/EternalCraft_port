@@ -1,12 +1,12 @@
 package com.eternalcraft;
 
 import com.mojang.datafixers.util.Either;
-import java.util.Optional;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraftforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
@@ -36,12 +36,7 @@ final class PotentialTooltip implements ClientTooltipComponent {
     private static void gather(RenderTooltipEvent.GatherComponents event) {
         var elements = event.getTooltipElements();
         for (int i = 0; i < elements.size(); i++) {
-            var raw = new StringBuilder();
-            elements.get(i).left().ifPresent(found -> found.visit(part -> {
-                raw.append(part);
-                return Optional.empty();
-            }));
-            String line = raw.toString();
+            String line = elements.get(i).left().map(found -> found instanceof Component c ? c.getString() : "").orElse("");
             if (!line.startsWith(PREFIX)) continue;
             int value = Integer.parseInt(line.substring(PREFIX.length()));
             var player = Minecraft.getInstance().player;
