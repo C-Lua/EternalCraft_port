@@ -28,11 +28,10 @@ import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 
 /**
  * Map dropped by Infernos: a vanilla filled map marked with a tag. Right click in the Overworld draws the
- * Hundir arena nearest to the player; right click in the Nether burns. Also makes the Infernos drops fireproof.
+ * Hundir arena nearest to the player; right click in the Nether burns. Also keeps the Infernos items from ever burning.
  */
 final class HundirMap {
     private static final String TAG = "ec_hundir_map";
-    private static final String FIREPROOF = "ec_fireproof_drop";
     private static final int CURSE_ORANGE = 0xFF8C1A;
     private static final int CURSE_COOLDOWN = 600; // 30 s
     private static final float CURSE_DAMAGE = 2.0F; // one heart
@@ -51,23 +50,27 @@ final class HundirMap {
         if (map != null) fireproof(map);
     }
 
-    /** Gives the dropped stack the fire resistance of netherite, marked so that it is removed on pickup. */
     private static void fireproof(ItemEntity drop) {
         ItemStack stack = drop.getItem().copy();
-        if (stack.has(DataComponents.DAMAGE_RESISTANT)) return;
-        stack.set(DataComponents.DAMAGE_RESISTANT,
-            new ItemStack(Items.NETHERITE_INGOT).get(DataComponents.DAMAGE_RESISTANT));
-        CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> tag.putBoolean(FIREPROOF, true));
+        fireproof(stack);
         drop.setItem(stack);
     }
 
-    /** Back to a normal item before it enters the inventory, so that it still stacks with the others. */
+    /** Gives the stack the fire resistance of netherite, for good. */
+    private static void fireproof(ItemStack stack) {
+        if (stack.has(DataComponents.DAMAGE_RESISTANT)) return;
+        stack.set(DataComponents.DAMAGE_RESISTANT,
+            new ItemStack(Items.NETHERITE_INGOT).get(DataComponents.DAMAGE_RESISTANT));
+    }
+
+    /** His gear and its arrows, wherever they came from (crafted, creative, /give). */
+    private static void fireproofGear(ItemStack stack) {
+        String id = Extras.idOf(stack);
+        if (id.startsWith("inferno_") || id.equals("infernal_arrow")) fireproof(stack);
+    }
+
     static void onPickup(EntityItemPickupEvent event) {
-        ItemStack stack = event.getItem().getItem();
-        var data = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
-        if (!data.getBooleanOr(FIREPROOF, false)) return;
-        stack.remove(DataComponents.DAMAGE_RESISTANT);
-        CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> tag.remove(FIREPROOF));
+        fireproofGear(event.getItem().getItem());
     }
 
     private static ItemStack create(ServerPlayer owner) {
@@ -93,6 +96,7 @@ final class HundirMap {
         var inventory = player.getInventory();
         for (int i = 0; i < inventory.getContainerSize(); i++) {
             ItemStack stack = inventory.getItem(i);
+            fireproofGear(stack);
             if (!isHundirMap(stack)) continue;
             Component name = name(player);
             if (!name.equals(stack.get(DataComponents.ITEM_NAME))) stack.set(DataComponents.ITEM_NAME, name);
