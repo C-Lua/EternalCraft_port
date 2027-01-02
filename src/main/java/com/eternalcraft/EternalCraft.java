@@ -166,5 +166,8 @@ public final class EternalCraft {
         net.minecraftforge.event.entity.player.PlayerEvent.Clone.BUS.addListener(Progression::onClone);
         net.minecraftforge.event.entity.player.PlayerEvent.ItemCraftedEvent.BUS.addListener(Progression::onCraft);
         net.minecraftforge.event.TickEvent.PlayerTickEvent.Post.BUS.addListener(Progression::onTick);
+        net.minecraftforge.event.TickEvent.PlayerTickEvent.Post.BUS.addListener(HundirMap::onTick);
+        net.minecraftforge.event.entity.player.PlayerInteractEvent.RightClickItem.BUS.addListener(HundirMap::onUse);
+        net.minecraftforge.event.entity.living.LivingDropsEvent.BUS.addListener(HundirMap::onDrops);
     }
 }
